@@ -1,0 +1,315 @@
+To: shadbhavregmi123@gmail.com
+Subject: ⚠️ Important: Your NepalCart Seller Account has been Suspended
+Date: 2025-08-12 09:23:11
+Business: test
+Status: suspended
+
+Message:
+Dear test Team,
+
+Your seller account has been temporarily suspended.
+
+Admin Message: 
+
+Please contact our support team to resolve this issue and restore your account.
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 🎉 Congratulations! Your NepalCart Seller Application has been Approved
+Date: 2025-08-12 09:23:15
+Business: test
+Status: approved
+
+Message:
+Dear test Team,
+
+We are pleased to inform you that your seller application has been approved!
+
+Admin Message: 
+
+Next steps:
+1. Access your seller dashboard at: http://localhost/NepalCart/Components/Seller/seller_dashboard.php
+2. Complete your store setup
+3. Start adding your products
+
+Welcome to the NepalCart family!
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 📋 NepalCart Seller Application Update
+Date: 2025-08-12 09:23:24
+Business: test
+Status: rejected
+
+Message:
+Dear test Team,
+
+Thank you for your interest in becoming a NepalCart seller. After careful review, we are unable to approve your application at this time.
+
+Admin Message: smfpkmdf
+
+You may reapply after addressing the mentioned concerns. If you have any questions, please contact our support team.
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 🔍 NepalCart Seller Application Under Review
+Date: 2025-08-12 15:24:04
+Business: test
+Status: under_review
+
+Message:
+Dear test Team,
+
+Your seller application is currently under review by our team. We will notify you once the review is complete.
+
+Admin Note: 
+
+Thank you for your patience.
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 🎉 Congratulations! Your NepalCart Seller Application has been Approved
+Date: 2025-08-12 15:24:05
+Business: test
+Status: approved
+
+Message:
+Dear test Team,
+
+We are pleased to inform you that your seller application has been approved!
+
+Admin Message: 
+
+Next steps:
+1. Access your seller dashboard at: http://localhost/NepalCart/Components/Seller/seller_dashboard.php
+2. Complete your store setup
+3. Start adding your products
+
+Welcome to the NepalCart family!
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: ⚠️ Important: Your NepalCart Seller Account has been Suspended
+Date: 2025-08-12 15:24:07
+Business: test
+Status: suspended
+
+Message:
+Dear test Team,
+
+Your seller account has been temporarily suspended.
+
+Admin Message: 
+
+Please contact our support team to resolve this issue and restore your account.
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 🎉 Congratulations! Your NepalCart Seller Application has been Approved
+Date: 2025-08-12 15:24:09
+Business: test
+Status: approved
+
+Message:
+Dear test Team,
+
+We are pleased to inform you that your seller application has been approved!
+
+Admin Message: 
+
+Next steps:
+1. Access your seller dashboard at: http://localhost/NepalCart/Components/Seller/seller_dashboard.php
+2. Complete your store setup
+3. Start adding your products
+
+Welcome to the NepalCart family!
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 🎉 Congratulations! Your NepalCart Seller Application has been Approved
+Date: 2025-08-12 15:24:13
+Business: test
+Status: approved
+
+Message:
+Dear test Team,
+
+We are pleased to inform you that your seller application has been approved!
+
+Admin Message: asdasda
+
+Next steps:
+1. Access your seller dashboard at: http://localhost/NepalCart/Components/Seller/seller_dashboard.php
+2. Complete your store setup
+3. Start adding your products
+
+Welcome to the NepalCart family!
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 📋 NepalCart Seller Application Update
+Date: 2025-08-12 15:37:41
+Business: test
+Status: rejected
+
+Message:
+Dear test Team,
+
+Thank you for your interest in becoming a NepalCart seller. After careful review, we are unable to approve your application at this time.
+
+Admin Message: asdadsa
+
+You may reapply after addressing the mentioned concerns. If you have any questions, please contact our support team.
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 📋 NepalCart Seller Application Update
+Date: 2025-08-12 15:37:51
+Business: test
+Status: rejected
+
+Message:
+Dear test Team,
+
+Thank you for your interest in becoming a NepalCart seller. After careful review, we are unable to approve your application at this time.
+
+Admin Message: sdasdsad
+
+You may reapply after addressing the mentioned concerns. If you have any questions, please contact our support team.
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 🎉 Congratulations! Your NepalCart Seller Application has been Approved
+Date: 2025-08-12 15:38:47
+Business: test
+Status: approved
+
+Message:
+Dear test Team,
+
+We are pleased to inform you that your seller application has been approved!
+
+Admin Message: asdasd
+
+Next steps:
+1. Access your seller dashboard at: http://localhost/NepalCart/Components/Seller/seller_dashboard.php
+2. Complete your store setup
+3. Start adding your products
+
+Welcome to the NepalCart family!
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: ⚠️ Important: Your NepalCart Seller Account has been Suspended
+Date: 2025-08-12 15:39:05
+Business: test
+Status: suspended
+
+Message:
+Dear test Team,
+
+Your seller account has been temporarily suspended.
+
+Admin Message: dasda
+
+Please contact our support team to resolve this issue and restore your account.
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 🎉 Congratulations! Your NepalCart Seller Application has been Approved
+Date: 2025-08-12 15:57:23
+Business: test
+Status: approved
+
+Message:
+Dear test Team,
+
+We are pleased to inform you that your seller application has been approved!
+
+Admin Message: asda
+
+Next steps:
+1. Access your seller dashboard at: http://localhost/NepalCart/Components/Seller/seller_dashboard.php
+2. Complete your store setup
+3. Start adding your products
+
+Welcome to the NepalCart family!
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 🎉 Congratulations! Your NepalCart Seller Application has been Approved
+Date: 2025-08-12 16:35:00
+Business: test
+Status: approved
+
+Message:
+Dear test Team,
+
+We are pleased to inform you that your seller application has been approved!
+
+Admin Message: jkkkkkkkkkk
+
+Next steps:
+1. Access your seller dashboard at: http://localhost/NepalCart/Components/Seller/seller_dashboard.php
+2. Complete your store setup
+3. Start adding your products
+
+Welcome to the NepalCart family!
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+

@@ -1,0 +1,368 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Samsung Galaxy S24 Ultra",
+      "category": "Electronics",
+      "subcategory": "Smartphones",
+      "brand": "Samsung",
+      "price": 189999,
+      "sale_price": 179999,
+      "description": "Latest flagship smartphone with AI-powered camera, S Pen, and 5G connectivity",
+      "tags": ["smartphone", "premium", "5G", "camera", "AI", "professional"],
+      "attributes": {
+        "screen_size": "6.8 inch",
+        "storage": "256GB",
+        "ram": "12GB",
+        "camera": "200MP",
+        "battery": "5000mAh"
+      },
+      "ai_features": {
+        "price_tier": "luxury",
+        "popularity_score": 0.95,
+        "rating": 4.8,
+        "review_count": 1250,
+        "similar_products": [2, 15, 23],
+        "target_audience": ["professionals", "photographers", "tech_enthusiasts"]
+      }
+    },
+    {
+      "id": 2,
+      "name": "iPhone 15 Pro Max",
+      "category": "Electronics",
+      "subcategory": "Smartphones",
+      "brand": "Apple",
+      "price": 199999,
+      "sale_price": null,
+      "description": "Revolutionary iPhone with titanium design, Action Button, and advanced camera system",
+      "tags": ["smartphone", "premium", "iOS", "camera", "titanium", "professional"],
+      "attributes": {
+        "screen_size": "6.7 inch",
+        "storage": "256GB",
+        "ram": "8GB",
+        "camera": "48MP",
+        "battery": "4441mAh"
+      },
+      "ai_features": {
+        "price_tier": "luxury",
+        "popularity_score": 0.92,
+        "rating": 4.7,
+        "review_count": 980,
+        "similar_products": [1, 3, 24],
+        "target_audience": ["professionals", "content_creators", "apple_users"]
+      }
+    },
+    {
+      "id": 3,
+      "name": "Google Pixel 8 Pro",
+      "category": "Electronics",
+      "subcategory": "Smartphones",
+      "brand": "Google",
+      "price": 149999,
+      "sale_price": 139999,
+      "description": "AI-first smartphone with Magic Eraser, Best Take, and pure Android experience",
+      "tags": ["smartphone", "AI", "camera", "android", "google", "photography"],
+      "attributes": {
+        "screen_size": "6.7 inch",
+        "storage": "128GB",
+        "ram": "12GB",
+        "camera": "50MP",
+        "battery": "5050mAh"
+      },
+      "ai_features": {
+        "price_tier": "premium",
+        "popularity_score": 0.78,
+        "rating": 4.6,
+        "review_count": 650,
+        "similar_products": [1, 2, 4],
+        "target_audience": ["photographers", "android_users", "tech_enthusiasts"]
+      }
+    },
+    {
+      "id": 4,
+      "name": "MacBook Air M3",
+      "category": "Electronics",
+      "subcategory": "Laptops",
+      "brand": "Apple",
+      "price": 149999,
+      "sale_price": null,
+      "description": "Ultra-thin laptop powered by Apple M3 chip with all-day battery life",
+      "tags": ["laptop", "ultrabook", "M3", "portable", "professional", "student"],
+      "attributes": {
+        "screen_size": "13.6 inch",
+        "processor": "Apple M3",
+        "ram": "8GB",
+        "storage": "256GB SSD",
+        "weight": "1.24kg"
+      },
+      "ai_features": {
+        "price_tier": "premium",
+        "popularity_score": 0.89,
+        "rating": 4.8,
+        "review_count": 1100,
+        "similar_products": [5, 6, 25],
+        "target_audience": ["students", "professionals", "content_creators"]
+      }
+    },
+    {
+      "id": 5,
+      "name": "Dell XPS 13 Plus",
+      "category": "Electronics",
+      "subcategory": "Laptops",
+      "brand": "Dell",
+      "price": 129999,
+      "sale_price": 119999,
+      "description": "Premium ultrabook with InfinityEdge display and modern design",
+      "tags": ["laptop", "ultrabook", "business", "portable", "windows", "premium"],
+      "attributes": {
+        "screen_size": "13.4 inch",
+        "processor": "Intel i7",
+        "ram": "16GB",
+        "storage": "512GB SSD",
+        "weight": "1.26kg"
+      },
+      "ai_features": {
+        "price_tier": "premium",
+        "popularity_score": 0.75,
+        "rating": 4.5,
+        "review_count": 420,
+        "similar_products": [4, 6, 26],
+        "target_audience": ["business_users", "professionals", "students"]
+      }
+    },
+    {
+      "id": 6,
+      "name": "Sony WH-1000XM5",
+      "category": "Electronics",
+      "subcategory": "Audio",
+      "brand": "Sony",
+      "price": 45999,
+      "sale_price": 39999,
+      "description": "Industry-leading noise canceling wireless headphones with 30-hour battery",
+      "tags": ["headphones", "wireless", "noise-canceling", "premium", "audio", "travel"],
+      "attributes": {
+        "type": "Over-ear",
+        "connectivity": "Bluetooth 5.2",
+        "battery": "30 hours",
+        "noise_canceling": "Yes",
+        "weight": "250g"
+      },
+      "ai_features": {
+        "price_tier": "premium",
+        "popularity_score": 0.91,
+        "rating": 4.7,
+        "review_count": 2100,
+        "similar_products": [7, 8, 27],
+        "target_audience": ["music_lovers", "travelers", "professionals"]
+      }
+    },
+    {
+      "id": 7,
+      "name": "Premium Cotton T-Shirt",
+      "category": "Clothing & Fashion",
+      "subcategory": "Men's Clothing",
+      "brand": "Local Brand",
+      "price": 1299,
+      "sale_price": 999,
+      "description": "Soft, breathable 100% organic cotton t-shirt in multiple colors",
+      "tags": ["t-shirt", "cotton", "organic", "casual", "comfortable", "basic"],
+      "attributes": {
+        "material": "100% Organic Cotton",
+        "fit": "Regular",
+        "colors": ["White", "Black", "Navy", "Gray"],
+        "sizes": ["S", "M", "L", "XL", "XXL"],
+        "care": "Machine washable"
+      },
+      "ai_features": {
+        "price_tier": "budget",
+        "popularity_score": 0.85,
+        "rating": 4.4,
+        "review_count": 850,
+        "similar_products": [8, 9, 28],
+        "target_audience": ["casual_wear", "students", "everyday_users"]
+      }
+    },
+    {
+      "id": 8,
+      "name": "Designer Denim Jeans",
+      "category": "Clothing & Fashion",
+      "subcategory": "Men's Clothing",
+      "brand": "Levi's",
+      "price": 4999,
+      "sale_price": null,
+      "description": "High-quality denim jeans with modern fit and premium finishing",
+      "tags": ["jeans", "denim", "casual", "fashion", "durable", "classic"],
+      "attributes": {
+        "material": "98% Cotton, 2% Elastane",
+        "fit": "Slim Fit",
+        "wash": "Dark Blue",
+        "sizes": ["28", "30", "32", "34", "36", "38"],
+        "style": "511 Slim"
+      },
+      "ai_features": {
+        "price_tier": "mid-range",
+        "popularity_score": 0.82,
+        "rating": 4.6,
+        "review_count": 1200,
+        "similar_products": [7, 9, 29],
+        "target_audience": ["fashion_conscious", "young_adults", "casual_wear"]
+      }
+    },
+    {
+      "id": 9,
+      "name": "Smart LED Bulb Set",
+      "category": "Home & Garden",
+      "subcategory": "Lighting",
+      "brand": "Philips",
+      "price": 3999,
+      "sale_price": 2999,
+      "description": "WiFi-enabled smart bulbs with 16 million colors and voice control",
+      "tags": ["smart-home", "LED", "wifi", "voice-control", "energy-efficient", "colorful"],
+      "attributes": {
+        "wattage": "9W",
+        "equivalent": "60W",
+        "colors": "16 million",
+        "connectivity": "WiFi",
+        "compatibility": ["Alexa", "Google Assistant", "Apple HomeKit"]
+      },
+      "ai_features": {
+        "price_tier": "mid-range",
+        "popularity_score": 0.79,
+        "rating": 4.3,
+        "review_count": 650,
+        "similar_products": [10, 11, 30],
+        "target_audience": ["smart_home_users", "tech_enthusiasts", "homeowners"]
+      }
+    },
+    {
+      "id": 10,
+      "name": "Professional Yoga Mat",
+      "category": "Sports & Outdoors",
+      "subcategory": "Fitness",
+      "brand": "Manduka",
+      "price": 2499,
+      "sale_price": 1999,
+      "description": "Non-slip yoga mat with superior grip and eco-friendly materials",
+      "tags": ["yoga", "fitness", "eco-friendly", "non-slip", "exercise", "wellness"],
+      "attributes": {
+        "material": "Natural Rubber",
+        "thickness": "6mm",
+        "size": "183cm x 61cm",
+        "weight": "2.5kg",
+        "texture": "Non-slip"
+      },
+      "ai_features": {
+        "price_tier": "mid-range",
+        "popularity_score": 0.73,
+        "rating": 4.5,
+        "review_count": 420,
+        "similar_products": [11, 12, 31],
+        "target_audience": ["yoga_practitioners", "fitness_enthusiasts", "wellness_focused"]
+      }
+    },
+    {
+      "id": 11,
+      "name": "Organic Face Serum",
+      "category": "Health & Beauty",
+      "subcategory": "Skincare",
+      "brand": "The Ordinary",
+      "price": 2999,
+      "sale_price": 2499,
+      "description": "Anti-aging serum with vitamin C, hyaluronic acid, and botanical extracts",
+      "tags": ["skincare", "anti-aging", "organic", "vitamin-c", "serum", "beauty"],
+      "attributes": {
+        "volume": "30ml",
+        "key_ingredients": ["Vitamin C", "Hyaluronic Acid", "Niacinamide"],
+        "skin_type": "All skin types",
+        "usage": "Morning and evening",
+        "cruelty_free": true
+      },
+      "ai_features": {
+        "price_tier": "mid-range",
+        "popularity_score": 0.81,
+        "rating": 4.4,
+        "review_count": 950,
+        "similar_products": [12, 13, 32],
+        "target_audience": ["skincare_enthusiasts", "anti_aging", "beauty_conscious"]
+      }
+    },
+    {
+      "id": 12,
+      "name": "Himalayan Honey 500g",
+      "category": "Food & Beverages",
+      "subcategory": "Organic Foods",
+      "brand": "Mountain Harvest",
+      "price": 1499,
+      "sale_price": null,
+      "description": "Pure, raw honey harvested from pristine Himalayan mountains",
+      "tags": ["honey", "organic", "natural", "himalayan", "raw", "healthy"],
+      "attributes": {
+        "weight": "500g",
+        "type": "Raw Honey",
+        "origin": "Himalayan Mountains",
+        "processing": "Unprocessed",
+        "certifications": ["Organic", "Fair Trade"]
+      },
+      "ai_features": {
+        "price_tier": "budget",
+        "popularity_score": 0.88,
+        "rating": 4.7,
+        "review_count": 1500,
+        "similar_products": [13, 14, 33],
+        "target_audience": ["health_conscious", "organic_food_lovers", "natural_products"]
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Electronics",
+      "subcategories": ["Smartphones", "Laptops", "Audio", "Cameras", "Gaming"]
+    },
+    {
+      "id": 2,
+      "name": "Clothing & Fashion",
+      "subcategories": ["Men's Clothing", "Women's Clothing", "Shoes", "Accessories"]
+    },
+    {
+      "id": 3,
+      "name": "Home & Garden",
+      "subcategories": ["Furniture", "Kitchen", "Decor", "Lighting", "Garden"]
+    },
+    {
+      "id": 4,
+      "name": "Sports & Outdoors",
+      "subcategories": ["Fitness", "Outdoor Gear", "Sports Equipment", "Cycling"]
+    },
+    {
+      "id": 5,
+      "name": "Health & Beauty",
+      "subcategories": ["Skincare", "Makeup", "Hair Care", "Personal Care"]
+    },
+    {
+      "id": 6,
+      "name": "Food & Beverages",
+      "subcategories": ["Organic Foods", "Beverages", "Snacks", "Spices"]
+    }
+  ],
+  "ai_recommendation_features": {
+    "collaborative_filtering": {
+      "user_item_matrix": "Based on purchase history and ratings",
+      "similarity_metrics": ["cosine_similarity", "pearson_correlation"]
+    },
+    "content_based_filtering": {
+      "product_features": ["category", "brand", "price_tier", "tags", "attributes"],
+      "text_analysis": ["description", "reviews", "tags"]
+    },
+    "hybrid_approach": {
+      "weight_collaborative": 0.6,
+      "weight_content": 0.4,
+      "cold_start_handling": "content_based_fallback"
+    },
+    "real_time_features": {
+      "trending_products": "Based on recent views and purchases",
+      "seasonal_adjustments": "Category popularity by season",
+      "inventory_awareness": "Stock levels affect recommendations"
+    }
+  }
+}

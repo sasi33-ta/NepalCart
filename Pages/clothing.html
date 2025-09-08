@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion & Clothing - NepalCart</title>
+    <meta name="description" content="Trendy fashion and clothing at NepalCart - shirts, jeans, dresses, shoes, accessories and more with fast delivery across Nepal.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" href="../favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Bar -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="bg-gray-900 text-white py-2">
+            <div class="container mx-auto px-4 flex justify-between items-center text-sm">
+                <div class="flex items-center space-x-4">
+                    <span><i class="fas fa-phone mr-2"></i>+977-1-4567890</span>
+                    <span><i class="fas fa-envelope mr-2"></i>info@nepalcart.com</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span><i class="fas fa-truck mr-2"></i>Free Delivery on Orders Over Rs. 2000</span>
+                </div>
+            </div>
+        </div>
+        <nav class="container mx-auto flex flex-wrap items-center justify-between p-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-br from-blue-600 via-purple-600 to-red-500 p-3 rounded-xl shadow-lg">
+                    <div class="flex items-center space-x-1">
+                        <i class="fas fa-shopping-bag text-white text-xl"></i>
+                        <div class="text-white font-bold text-sm">NC</div>
+                    </div>
+                </div>
+                <div>
+                    <a href="../index.html" class="font-bold text-2xl text-gray-800 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">NepalCart</a>
+                    <p class="text-xs text-gray-500 font-medium">Your Shopping Paradise</p>
+                </div>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="hidden md:flex flex-1 max-w-lg mx-8">
+                <div class="flex w-full">
+                    <input type="text" placeholder="Search fashion & clothing..." 
+                           class="flex-1 px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                    <button class="bg-purple-600 text-white px-6 py-2 rounded-r-lg hover:bg-purple-700 transition flex items-center justify-center">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="flex items-center space-x-6">
+                <a href="../index.html" class="text-gray-800 hover:text-purple-600 font-medium transition">Home</a>
+                <a href="../Components/about.html" class="text-gray-800 hover:text-purple-600 font-medium transition">About</a>
+                <a href="../Components/cart.html" class="flex items-center text-gray-800 hover:text-purple-600 font-medium transition">
+                    <i class="fas fa-shopping-cart mr-2"></i>Cart
+                </a>
+            </div>
+
+            <!-- Authentication Section -->
+            <div id="auth-section" class="flex space-x-3">
+                <!-- Login/Signup Buttons (shown when not logged in) -->
+                <div id="guest-buttons" class="flex space-x-3">
+                    <a href="../Components/Login_Signup/login_signup.html?mode=signin" id="login-button" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition font-medium inline-flex items-center">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </a>
+                    <a href="../Components/Login_Signup/login_signup.html?mode=signup" id="signup-button" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition font-medium inline-flex items-center">
+                        <i class="fas fa-user-plus mr-2"></i>Sign Up
+                    </a>
+                </div>
+
+                <!-- Profile Section (shown when logged in) -->
+                <div id="user-profile" class="relative" style="display: none;">
+                    <button id="profile-button" class="bg-gray-100 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-200 transition font-medium inline-flex items-center">
+                        <i class="fas fa-user-circle mr-2 text-xl"></i>
+                        <span id="user-name-display">User</span>
+                        <i class="fas fa-chevron-down ml-2"></i>
+                    </button>
+
+                    <!-- Dropdown Menu -->
+                    <div id="profile-dropdown" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-50" style="display: none;">
+                        <div class="py-2">
+                            <div class="px-4 py-2 border-b border-gray-200">
+                                <p class="text-sm font-medium text-gray-900" id="dropdown-user-name">User Name</p>
+                                <p class="text-sm text-gray-500" id="dropdown-user-email">user@email.com</p>
+                            </div>
+                            <a href="#" id="profile-link" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition">
+                                <i class="fas fa-user mr-2"></i>Profile
+                            </a>
+                            <a href="#" id="messages-link" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition">
+                                <i class="fas fa-envelope mr-2"></i>Messages
+                            </a>
+                            <div class="border-t border-gray-200"></div>
+                            <button id="logout-button" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="bg-white border-b">
+        <div class="container mx-auto px-4 py-3">
+            <nav class="flex" aria-label="Breadcrumb">
+                <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                    <li class="inline-flex items-center">
+                        <a href="../index.html" class="text-gray-700 hover:text-purple-600 inline-flex items-center">
+                            <i class="fas fa-home mr-2"></i>Home
+                        </a>
+                    </li>
+                    <li>
+                        <div class="flex items-center">
+                            <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                            <span class="text-purple-600 font-medium">Fashion & Clothing</span>
+                        </div>
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Page Header -->
+        <div class="text-center mb-12">
+            <div class="bg-purple-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-tshirt text-purple-600 text-3xl"></i>
+            </div>
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">Fashion & Clothing</h1>
+            <p class="text-gray-600 max-w-2xl mx-auto">Discover the latest fashion trends and timeless classics. From casual wear to formal attire, find your perfect style with our curated collection of clothing and accessories.</p>
+        </div>
+
+        <!-- Filter and Sort -->
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8 bg-white p-4 rounded-lg shadow">
+            <div class="flex items-center space-x-4 mb-4 md:mb-0">
+                <span class="text-gray-700 font-medium">Filter by:</span>
+                <select class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <option>All Categories</option>
+                    <option>Men's Clothing</option>
+                    <option>Women's Clothing</option>
+                    <option>Shoes</option>
+                    <option>Accessories</option>
+                    <option>Bags</option>
+                </select>
+                <select class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <option>Price Range</option>
+                    <option>Under Rs. 2,000</option>
+                    <option>Rs. 2,000 - 5,000</option>
+                    <option>Rs. 5,000 - 10,000</option>
+                    <option>Above Rs. 10,000</option>
+                </select>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-gray-700 font-medium">Sort by:</span>
+                <select class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <option>Featured</option>
+                    <option>Price: Low to High</option>
+                    <option>Price: High to Low</option>
+                    <option>Newest First</option>
+                    <option>Best Rated</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Product 1 -->
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="relative">
+                    <img src="../Images/thumb.jpeg" alt="Designer Fashion Watch" class="w-full h-48 object-cover">
+                    <div class="absolute top-3 left-3 bg-purple-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                        Trending
+                    </div>
+                    <div class="absolute top-3 right-3 bg-white/80 backdrop-blur-sm p-2 rounded-full cursor-pointer hover:bg-white transition">
+                        <i class="fas fa-heart text-gray-600"></i>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold text-gray-800 mb-2">Designer Fashion Watch</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400 text-sm">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-gray-500 text-sm ml-2">(256 reviews)</span>
+                    </div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <span class="text-2xl font-bold text-gray-800">Rs. 12,999</span>
+                            <span class="text-sm text-gray-500 line-through ml-2">Rs. 15,999</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition font-medium">
+                        <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="relative">
+                    <img src="../Images/Camera.jpg" alt="Premium Cotton T-Shirt" class="w-full h-48 object-cover">
+                    <div class="absolute top-3 left-3 bg-blue-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                        Comfort
+                    </div>
+                    <div class="absolute top-3 right-3 bg-white/80 backdrop-blur-sm p-2 rounded-full cursor-pointer hover:bg-white transition">
+                        <i class="fas fa-heart text-gray-600"></i>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold text-gray-800 mb-2">Premium Cotton T-Shirt</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400 text-sm">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="text-gray-500 text-sm ml-2">(145 reviews)</span>
+                    </div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <span class="text-2xl font-bold text-gray-800">Rs. 1,299</span>
+                            <span class="text-sm text-gray-500 line-through ml-2">Rs. 1,799</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition font-medium">
+                        <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="relative">
+                    <img src="../Images/Snacks.jpeg" alt="Slim Fit Denim Jeans" class="w-full h-48 object-cover">
+                    <div class="absolute top-3 left-3 bg-indigo-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                        Classic
+                    </div>
+                    <div class="absolute top-3 right-3 bg-white/80 backdrop-blur-sm p-2 rounded-full cursor-pointer hover:bg-white transition">
+                        <i class="fas fa-heart text-gray-600"></i>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold text-gray-800 mb-2">Slim Fit Denim Jeans</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400 text-sm">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-gray-500 text-sm ml-2">(203 reviews)</span>
+                    </div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <span class="text-2xl font-bold text-gray-800">Rs. 3,499</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition font-medium">
+                        <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="relative">
+                    <img src="../Images/thumb.jpeg" alt="Sports Running Shoes" class="w-full h-48 object-cover">
+                    <div class="absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                        -25%
+                    </div>
+                    <div class="absolute top-3 right-3 bg-white/80 backdrop-blur-sm p-2 rounded-full cursor-pointer hover:bg-white transition">
+                        <i class="fas fa-heart text-gray-600"></i>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold text-gray-800 mb-2">Sports Running Shoes</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400 text-sm">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-gray-500 text-sm ml-2">(312 reviews)</span>
+                    </div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <span class="text-2xl font-bold text-gray-800">Rs. 5,999</span>
+                            <span class="text-sm text-gray-500 line-through ml-2">Rs. 7,999</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition font-medium">
+                        <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Authentication Script -->
+    <script src="../Components/Auth/auth-manager.js"></script>
+    <script src="../main.js"></script>
+</body>
+</html>

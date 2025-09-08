@@ -1,0 +1,2883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - NepalCart</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        .admin-sidebar {
+            background: linear-gradient(180deg, #1e3a8a 0%, #3730a3 50%, #581c87 100%);
+            min-height: 100vh;
+        }
+        
+        .sidebar-item {
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            margin: 4px 0;
+        }
+        
+        .sidebar-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(4px);
+        }
+        
+        .sidebar-item.active {
+            background: rgba(255, 255, 255, 0.2);
+            border-left: 4px solid #60a5fa;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .admin-header {
+            background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-approve {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-approve:hover {
+            background: #059669;
+        }
+        
+        .btn-reject {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .btn-reject:hover {
+            background: #dc2626;
+        }
+        
+        .btn-view {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .btn-view:hover {
+            background: #2563eb;
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .status-approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-rejected {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .status-under_review {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-suspended {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .modal-tab-btn {
+            padding: 12px 16px;
+            border-bottom: 2px solid transparent;
+            color: #6b7280;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .modal-tab-btn.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+
+        .modal-tab-btn:hover {
+            color: #3b82f6;
+        }
+
+        .modal-tab-content {
+            display: none;
+        }
+
+        .modal-tab-content.active {
+            display: block;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: #374151;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Admin Header -->
+    <header class="admin-header text-white p-4 fixed w-full top-0 z-50">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <i class="fas fa-shield-alt text-2xl mr-3"></i>
+                <h1 class="text-xl font-bold">NepalCart Admin Panel</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center">
+                    <i class="fas fa-user-shield mr-2"></i>
+                    <span id="admin-email">admindon@gmail.com</span>
+                </div>
+                <button onclick="logout()" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg transition">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex pt-16">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar w-64 p-6 fixed h-full">
+            <nav class="mt-8">
+                <div class="sidebar-item active p-3 text-white cursor-pointer" onclick="showSection('dashboard')">
+                    <i class="fas fa-tachometer-alt mr-3"></i>Dashboard
+                </div>
+                <div class="sidebar-item p-3 text-white cursor-pointer" onclick="showSection('sellers')">
+                    <i class="fas fa-store mr-3"></i>Seller Management
+                </div>
+                <div class="sidebar-item p-3 text-white cursor-pointer" onclick="showSection('users')">
+                    <i class="fas fa-users mr-3"></i>User Management
+                </div>
+                <div class="sidebar-item p-3 text-white cursor-pointer" onclick="showSection('products')">
+                    <i class="fas fa-box mr-3"></i>Product Management
+                </div>
+                <div class="sidebar-item p-3 text-white cursor-pointer" onclick="showSection('orders')">
+                    <i class="fas fa-shopping-cart mr-3"></i>Order Management
+                </div>
+                <div class="sidebar-item p-3 text-white cursor-pointer" onclick="showSection('analytics')">
+                    <i class="fas fa-chart-bar mr-3"></i>Analytics
+                </div>
+                <div class="sidebar-item p-3 text-white cursor-pointer" onclick="showSection('settings')">
+                    <i class="fas fa-cog mr-3"></i>System Settings
+                </div>
+                <div class="sidebar-item p-3 text-white cursor-pointer" onclick="showSection('messaging')">
+                    <i class="fas fa-envelope mr-3"></i>Messaging
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 ml-64 p-6">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Dashboard Overview</h2>
+                
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Total Sellers</p>
+                                <p class="text-3xl font-bold text-blue-600">1,247</p>
+                                <p class="text-green-600 text-sm">+12% from last month</p>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-store text-blue-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Active Users</p>
+                                <p class="text-3xl font-bold text-green-600">8,932</p>
+                                <p class="text-green-600 text-sm">+8% from last month</p>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <i class="fas fa-users text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Total Products</p>
+                                <p class="text-3xl font-bold text-purple-600">45,678</p>
+                                <p class="text-green-600 text-sm">+15% from last month</p>
+                            </div>
+                            <div class="bg-purple-100 p-3 rounded-full">
+                                <i class="fas fa-box text-purple-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Monthly Revenue</p>
+                                <p class="text-3xl font-bold text-orange-600">Rs. 2.4M</p>
+                                <p class="text-green-600 text-sm">+22% from last month</p>
+                            </div>
+                            <div class="bg-orange-100 p-3 rounded-full">
+                                <i class="fas fa-chart-line text-orange-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="table-container p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Recent Seller Applications</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-semibold">Tech Store Nepal</p>
+                                    <p class="text-sm text-gray-600">Kathmandu, Bagmati</p>
+                                </div>
+                                <span class="status-badge status-pending">Pending</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-semibold">Fashion Hub</p>
+                                    <p class="text-sm text-gray-600">Pokhara, Gandaki</p>
+                                </div>
+                                <span class="status-badge status-approved">Approved</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-semibold">Local Crafts</p>
+                                    <p class="text-sm text-gray-600">Biratnagar, Province 1</p>
+                                </div>
+                                <span class="status-badge status-pending">Pending</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">System Alerts</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-start p-3 bg-yellow-50 border-l-4 border-yellow-400 rounded">
+                                <i class="fas fa-exclamation-triangle text-yellow-600 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-semibold text-yellow-800">Server Load High</p>
+                                    <p class="text-sm text-yellow-700">CPU usage at 85%</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start p-3 bg-blue-50 border-l-4 border-blue-400 rounded">
+                                <i class="fas fa-info-circle text-blue-600 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-semibold text-blue-800">New Feature Released</p>
+                                    <p class="text-sm text-blue-700">Advanced search filters</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start p-3 bg-green-50 border-l-4 border-green-400 rounded">
+                                <i class="fas fa-check-circle text-green-600 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-semibold text-green-800">Backup Completed</p>
+                                    <p class="text-sm text-green-700">Daily backup successful</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seller Management Section -->
+            <section id="sellers" class="content-section">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Seller Management</h2>
+
+                <div class="table-container">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-gray-800">Seller Applications</h3>
+                            <div class="flex space-x-3">
+                                <select id="status-filter" class="border border-gray-300 rounded-lg px-3 py-2" onchange="loadSellerApplications()">
+                                    <option value="all">All Status</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="approved">Approved</option>
+                                    <option value="rejected">Rejected</option>
+                                    <option value="suspended">Suspended</option>
+                                    <option value="under_review">Under Review</option>
+                                </select>
+                                <input type="text" id="search-input" placeholder="Search sellers..." class="border border-gray-300 rounded-lg px-3 py-2" onkeypress="handleSearchKeypress(event)">
+                                <button onclick="loadSellerApplications()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                                    <i class="fas fa-search mr-2"></i>Search
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Business</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Owner</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Location</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Applied</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sellers-table-body" class="bg-white divide-y divide-gray-200">
+                                <!-- Dynamic content will be loaded here -->
+                                <tr id="loading-row">
+                                    <td colspan="6" class="px-6 py-8 text-center">
+                                        <div class="flex items-center justify-center">
+                                            <i class="fas fa-spinner fa-spin text-blue-600 text-xl mr-3"></i>
+                                            <span class="text-gray-600">Loading seller applications...</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div id="pagination-container" class="px-6 py-4 border-t border-gray-200 bg-gray-50">
+                        <div class="flex items-center justify-between">
+                            <div class="text-sm text-gray-700">
+                                Showing <span id="showing-from">0</span> to <span id="showing-to">0</span> of <span id="total-count">0</span> results
+                            </div>
+                            <div class="flex space-x-2">
+                                <button id="prev-page" onclick="changePage(-1)" class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                    <i class="fas fa-chevron-left mr-1"></i>Previous
+                                </button>
+                                <span id="page-info" class="px-3 py-1 text-sm text-gray-600">Page 1 of 1</span>
+                                <button id="next-page" onclick="changePage(1)" class="px-3 py-1 border border-gray-300 rounded-lg text-sm hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                    Next<i class="fas fa-chevron-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Management Section -->
+            <section id="users" class="content-section">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">User Management</h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Total Users</p>
+                                <p class="text-2xl font-bold text-blue-600">8,932</p>
+                            </div>
+                            <i class="fas fa-users text-blue-600 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Active Today</p>
+                                <p class="text-2xl font-bold text-green-600">1,247</p>
+                            </div>
+                            <i class="fas fa-user-check text-green-600 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">New This Month</p>
+                                <p class="text-2xl font-bold text-purple-600">456</p>
+                            </div>
+                            <i class="fas fa-user-plus text-purple-600 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-gray-800">User Accounts</h3>
+                            <div class="flex space-x-3">
+                                <select class="border border-gray-300 rounded-lg px-3 py-2">
+                                    <option>All Users</option>
+                                    <option>Active</option>
+                                    <option>Inactive</option>
+                                    <option>Suspended</option>
+                                </select>
+                                <input type="text" placeholder="Search users..." class="border border-gray-300 rounded-lg px-3 py-2">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Location</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Joined</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">
+                                                RS
+                                            </div>
+                                            <div class="ml-3">
+                                                <div class="text-sm font-medium text-gray-900">Rajesh Shrestha</div>
+                                                <div class="text-sm text-gray-500">Customer</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                        rajesh.shrestha@email.com
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                        Kathmandu
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        2023-12-15
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="status-badge status-approved">Active</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                        <button class="action-btn btn-view">
+                                            <i class="fas fa-eye mr-1"></i>View
+                                        </button>
+                                        <button class="action-btn btn-reject">
+                                            <i class="fas fa-ban mr-1"></i>Suspend
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Product Management Section -->
+            <section id="products" class="content-section">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Product Management</h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Total Products</p>
+                                <p class="text-2xl font-bold text-blue-600">45,678</p>
+                            </div>
+                            <i class="fas fa-box text-blue-600 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Pending Review</p>
+                                <p class="text-2xl font-bold text-orange-600">234</p>
+                            </div>
+                            <i class="fas fa-clock text-orange-600 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Out of Stock</p>
+                                <p class="text-2xl font-bold text-red-600">89</p>
+                            </div>
+                            <i class="fas fa-exclamation-triangle text-red-600 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Categories</p>
+                                <p class="text-2xl font-bold text-green-600">24</p>
+                            </div>
+                            <i class="fas fa-tags text-green-600 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-gray-800">Recent Products</h3>
+                            <div class="flex space-x-3">
+                                <select class="border border-gray-300 rounded-lg px-3 py-2">
+                                    <option>All Categories</option>
+                                    <option>Electronics</option>
+                                    <option>Fashion</option>
+                                    <option>Home & Garden</option>
+                                </select>
+                                <input type="text" placeholder="Search products..." class="border border-gray-300 rounded-lg px-3 py-2">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Product</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Seller</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stock</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center">
+                                                <i class="fas fa-mobile-alt text-gray-500"></i>
+                                            </div>
+                                            <div class="ml-3">
+                                                <div class="text-sm font-medium text-gray-900">iPhone 15 Pro</div>
+                                                <div class="text-sm text-gray-500">Latest Apple smartphone</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                        Tech Store Nepal
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                        Electronics
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                        Rs. 1,89,999
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                        15
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="status-badge status-approved">Active</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                        <button class="action-btn btn-view">
+                                            <i class="fas fa-eye mr-1"></i>View
+                                        </button>
+                                        <button class="action-btn btn-reject">
+                                            <i class="fas fa-ban mr-1"></i>Hide
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Orders Management Section -->
+            <section id="orders" class="content-section">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Order Management</h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Total Orders</p>
+                                <p class="text-2xl font-bold text-blue-600">12,456</p>
+                            </div>
+                            <i class="fas fa-shopping-cart text-blue-600 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Pending</p>
+                                <p class="text-2xl font-bold text-orange-600">89</p>
+                            </div>
+                            <i class="fas fa-clock text-orange-600 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Completed</p>
+                                <p class="text-2xl font-bold text-green-600">11,234</p>
+                            </div>
+                            <i class="fas fa-check-circle text-green-600 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Cancelled</p>
+                                <p class="text-2xl font-bold text-red-600">123</p>
+                            </div>
+                            <i class="fas fa-times-circle text-red-600 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="p-6 border-b border-gray-200">
+                        <h3 class="text-xl font-bold text-gray-800">Recent Orders</h3>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Order ID</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Customer</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Items</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-600">
+                                        #ORD-2024-001
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900">Rajesh Shrestha</div>
+                                        <div class="text-sm text-gray-500">rajesh@email.com</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                        3 items
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                        Rs. 15,450
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="status-badge status-pending">Processing</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        2024-01-15
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                        <button class="action-btn btn-view">
+                                            <i class="fas fa-eye mr-1"></i>View
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="content-section">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Analytics & Reports</h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <div class="table-container p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Revenue Overview</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">This Month</span>
+                                <span class="text-2xl font-bold text-green-600">Rs. 2.4M</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Last Month</span>
+                                <span class="text-lg font-semibold text-gray-800">Rs. 1.9M</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Growth</span>
+                                <span class="text-lg font-semibold text-green-600">+26.3%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-container p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Top Categories</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Electronics</span>
+                                <span class="text-sm font-semibold">35%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 35%"></div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Fashion</span>
+                                <span class="text-sm font-semibold">28%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-purple-600 h-2 rounded-full" style="width: 28%"></div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Home & Garden</span>
+                                <span class="text-sm font-semibold">22%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-600 h-2 rounded-full" style="width: 22%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="content-section">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">System Settings</h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="table-container p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Platform Settings</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700">Maintenance Mode</span>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700">New Seller Registration</span>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700">Email Notifications</span>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-container p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">System Information</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Version</span>
+                                <span class="font-semibold">v2.1.0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Database</span>
+                                <span class="font-semibold text-green-600">Connected</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Server Status</span>
+                                <span class="font-semibold text-green-600">Online</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Last Backup</span>
+                                <span class="font-semibold">2024-01-15 03:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Messaging Section -->
+            <section id="messaging" class="content-section">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Messaging System</h2>
+
+                <!-- Message Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Messages Sent Today</p>
+                                <p class="text-3xl font-bold text-blue-600" id="messages-sent-today">0</p>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-paper-plane text-blue-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Total Unread</p>
+                                <p class="text-3xl font-bold text-orange-600" id="total-unread">0</p>
+                            </div>
+                            <div class="bg-orange-100 p-3 rounded-full">
+                                <i class="fas fa-envelope-open text-orange-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Templates Available</p>
+                                <p class="text-3xl font-bold text-purple-600" id="templates-available">4</p>
+                            </div>
+                            <div class="bg-purple-100 p-3 rounded-full">
+                                <i class="fas fa-file-alt text-purple-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card p-6 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">This Month</p>
+                                <p class="text-3xl font-bold text-green-600" id="monthly-messages">0</p>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <i class="fas fa-calendar text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Send Message Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- Send Custom Message -->
+                    <div class="table-container p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Send Custom Message</h3>
+                        <form id="custom-message-form" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Recipient Type</label>
+                                <select id="recipient-type" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="user">User</option>
+                                    <option value="seller">Seller</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Recipient ID</label>
+                                <input type="number" id="recipient-id" placeholder="Enter recipient ID" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                                <input type="text" id="message-subject" placeholder="Enter message subject" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                                <textarea id="message-content" rows="4" placeholder="Enter your message" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Priority</label>
+                                <select id="message-priority" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="normal">Normal</option>
+                                    <option value="high">High</option>
+                                    <option value="urgent">Urgent</option>
+                                    <option value="low">Low</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition">
+                                <i class="fas fa-paper-plane mr-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Send Template Message -->
+                    <div class="table-container p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Send Template Message</h3>
+                        <form id="template-message-form" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Template</label>
+                                <select id="template-select" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="">Select a template</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Recipient Type</label>
+                                <select id="template-recipient-type" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="user">User</option>
+                                    <option value="seller">Seller</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Recipient ID</label>
+                                <input type="number" id="template-recipient-id" placeholder="Enter recipient ID" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div id="template-variables" class="space-y-3">
+                                <!-- Template variables will be populated here -->
+                            </div>
+                            <button type="submit" class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition">
+                                <i class="fas fa-file-alt mr-2"></i>Send Template Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Recent Messages -->
+                <div class="table-container">
+                    <div class="p-6 border-b border-gray-200">
+                        <h3 class="text-xl font-bold text-gray-800">Recent Messages Sent</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Recipient</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Subject</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Priority</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sent</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-messages-table" class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td colspan="6" class="px-6 py-8 text-center text-gray-500">
+                                        <i class="fas fa-envelope text-2xl mb-2"></i>
+                                        <p>No messages sent yet</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Seller Details Modal -->
+    <div id="seller-details-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-6xl w-full max-h-screen overflow-y-auto">
+                <!-- Modal Header -->
+                <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-6 rounded-t-2xl">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-2xl font-bold" id="modal-business-name">Business Details</h2>
+                            <p class="text-blue-100" id="modal-business-type">Business Type</p>
+                        </div>
+                        <button onclick="closeSellerModal()" class="text-white hover:text-gray-200 transition">
+                            <i class="fas fa-times text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modal Content -->
+                <div class="p-6">
+                    <!-- Status and Actions Bar -->
+                    <div class="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg">
+                        <div class="flex items-center space-x-4">
+                            <span class="text-sm font-medium text-gray-600">Current Status:</span>
+                            <span id="modal-status-badge" class="status-badge">Status</span>
+                            <span class="text-sm text-gray-500" id="modal-time-ago">Time ago</span>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button id="approve-btn" onclick="updateSellerStatusFromModal('approved')" class="action-btn btn-approve">
+                                <i class="fas fa-check mr-1"></i>Approve
+                            </button>
+                            <button id="reject-btn" onclick="updateSellerStatusFromModal('rejected')" class="action-btn btn-reject">
+                                <i class="fas fa-times mr-1"></i>Reject
+                            </button>
+                            <button id="suspend-btn" onclick="updateSellerStatusFromModal('suspended')" class="action-btn btn-reject">
+                                <i class="fas fa-ban mr-1"></i>Suspend
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Content Tabs -->
+                    <div class="border-b border-gray-200 mb-6">
+                        <nav class="flex space-x-8">
+                            <button onclick="showModalTab('overview')" class="modal-tab-btn active" data-tab="overview">
+                                <i class="fas fa-info-circle mr-2"></i>Overview
+                            </button>
+                            <button onclick="showModalTab('business')" class="modal-tab-btn" data-tab="business">
+                                <i class="fas fa-building mr-2"></i>Business Info
+                            </button>
+                            <button onclick="showModalTab('location')" class="modal-tab-btn" data-tab="location">
+                                <i class="fas fa-map-marker-alt mr-2"></i>Location
+                            </button>
+                            <button onclick="showModalTab('documents')" class="modal-tab-btn" data-tab="documents">
+                                <i class="fas fa-file-alt mr-2"></i>Documents
+                            </button>
+                            <button onclick="showModalTab('verification')" class="modal-tab-btn" data-tab="verification">
+                                <i class="fas fa-shield-alt mr-2"></i>Verification
+                            </button>
+                        </nav>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div id="modal-tab-content">
+                        <!-- Overview Tab -->
+                        <div id="modal-overview-tab" class="modal-tab-content active">
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <h3 class="text-lg font-semibold text-gray-800">Business Summary</h3>
+                                    <div class="bg-gray-50 p-4 rounded-lg">
+                                        <div class="space-y-3" id="overview-summary">
+                                            <!-- Dynamic content -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <h3 class="text-lg font-semibold text-gray-800">Application Progress</h3>
+                                    <div class="bg-gray-50 p-4 rounded-lg">
+                                        <div class="space-y-3" id="overview-progress">
+                                            <!-- Dynamic content -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Business Tab -->
+                        <div id="modal-business-tab" class="modal-tab-content hidden">
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <h3 class="text-lg font-semibold text-gray-800">Business Information</h3>
+                                    <div class="space-y-3" id="business-info-content">
+                                        <!-- Dynamic content -->
+                                    </div>
+                                </div>
+                                <div class="space-y-4">
+                                    <h3 class="text-lg font-semibold text-gray-800">Registration Details</h3>
+                                    <div class="space-y-3" id="registration-info-content">
+                                        <!-- Dynamic content -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location Tab -->
+                        <div id="modal-location-tab" class="modal-tab-content hidden">
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <h3 class="text-lg font-semibold text-gray-800">Address Details</h3>
+                                    <div class="space-y-3" id="location-info-content">
+                                        <!-- Dynamic content -->
+                                    </div>
+                                </div>
+                                <div class="space-y-4">
+                                    <h3 class="text-lg font-semibold text-gray-800">Map Location</h3>
+                                    <div id="seller-map" class="h-64 rounded-lg border border-gray-300"></div>
+                                    <p class="text-sm text-gray-600" id="coordinates-info">Coordinates will be shown here</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Documents Tab -->
+                        <div id="modal-documents-tab" class="modal-tab-content hidden">
+                            <div class="space-y-4">
+                                <h3 class="text-lg font-semibold text-gray-800">Uploaded Documents</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="documents-content">
+                                    <!-- Dynamic content -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Verification Tab -->
+                        <div id="modal-verification-tab" class="modal-tab-content hidden">
+                            <div class="space-y-6">
+                                <h3 class="text-lg font-semibold text-gray-800">Verification Status</h3>
+                                <div class="space-y-4" id="verification-content">
+                                    <!-- Dynamic content -->
+                                </div>
+
+                                <!-- Status Update Form -->
+                                <div class="border-t pt-6">
+                                    <h4 class="text-md font-semibold text-gray-800 mb-4">Update Status</h4>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">New Status</label>
+                                            <select id="new-status-select" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+                                                <option value="pending">Pending</option>
+                                                <option value="approved">Approved</option>
+                                                <option value="rejected">Rejected</option>
+                                                <option value="suspended">Suspended</option>
+                                                <option value="under_review">Under Review</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Reason/Notes</label>
+                                            <textarea id="status-reason" rows="3" class="w-full border border-gray-300 rounded-lg px-3 py-2" placeholder="Enter reason for status change..."></textarea>
+                                        </div>
+                                        <button onclick="submitStatusUpdate()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                                            <i class="fas fa-save mr-2"></i>Update Status
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Check admin authentication
+        function checkAdminAuth() {
+            const sessionData = localStorage.getItem('nepalcart_admin_session') || 
+                               sessionStorage.getItem('nepalcart_admin_session');
+            
+            if (!sessionData) {
+                window.location.href = 'admin_login.html';
+                return false;
+            }
+            
+            try {
+                const session = JSON.parse(sessionData);
+                const now = Date.now();
+                const sessionAge = now - session.loginTime;
+                const maxAge = session.rememberMe ? 24 * 60 * 60 * 1000 : 8 * 60 * 60 * 1000;
+                
+                if (!session.isAdmin || sessionAge >= maxAge) {
+                    localStorage.removeItem('nepalcart_admin_session');
+                    sessionStorage.removeItem('nepalcart_admin_session');
+                    window.location.href = 'admin_login.html';
+                    return false;
+                }
+                
+                return true;
+            } catch (e) {
+                window.location.href = 'admin_login.html';
+                return false;
+            }
+        }
+
+        // Show section
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all sidebar items
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+
+            // Add active class to clicked sidebar item
+            event.target.classList.add('active');
+
+            // Load data for specific sections
+            if (sectionName === 'sellers') {
+                loadSellerApplications();
+            } else if (sectionName === 'messaging') {
+                initializeMessaging();
+            }
+        }
+
+        // Update location tab
+        function updateLocationTab(seller) {
+            const locationHtml = `
+                <div class="info-item">
+                    <span class="info-label">Province:</span>
+                    <span class="info-value">${seller.location.province}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">District:</span>
+                    <span class="info-value">${seller.location.district}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Municipality:</span>
+                    <span class="info-value">${seller.location.municipality}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Ward Number:</span>
+                    <span class="info-value">${seller.location.ward_number}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Street Address:</span>
+                    <span class="info-value">${seller.location.street_address}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Full Address:</span>
+                    <span class="info-value">${seller.location.full_address}</span>
+                </div>
+            `;
+
+            document.getElementById('location-info-content').innerHTML = locationHtml;
+            document.getElementById('coordinates-info').textContent =
+                `Coordinates: ${seller.location.latitude}, ${seller.location.longitude}`;
+        }
+
+        // Initialize seller map
+        function initSellerMap() {
+            if (!currentSellerData || sellerMap) return;
+
+            const lat = currentSellerData.location.latitude;
+            const lng = currentSellerData.location.longitude;
+
+            sellerMap = L.map('seller-map').setView([lat, lng], 15);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(sellerMap);
+
+            // Add marker for seller location
+            L.marker([lat, lng]).addTo(sellerMap)
+                .bindPopup(`<b>${currentSellerData.business_info.business_name}</b><br>${currentSellerData.location.full_address}`)
+                .openPopup();
+        }
+
+        // Update documents tab
+        function updateDocumentsTab(seller) {
+            const documents = [
+                { name: 'Business Certificate', path: seller.documents.business_certificate, icon: 'fas fa-certificate' },
+                { name: 'Citizenship Certificate', path: seller.documents.citizenship_certificate, icon: 'fas fa-id-card' },
+                { name: 'PAN Certificate', path: seller.documents.pan_certificate, icon: 'fas fa-file-invoice' },
+                { name: 'VAT Certificate', path: seller.documents.vat_certificate, icon: 'fas fa-receipt' },
+                { name: 'Business Logo', path: seller.documents.business_logo, icon: 'fas fa-image' }
+            ];
+
+            const documentsHtml = documents.map(doc => `
+                <div class="bg-gray-50 p-4 rounded-lg border">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center">
+                            <i class="${doc.icon} text-blue-600 text-xl mr-3"></i>
+                            <span class="font-medium">${doc.name}</span>
+                        </div>
+                        <span class="text-sm ${doc.path ? 'text-green-600' : 'text-red-600'}">
+                            ${doc.path ? 'Uploaded' : 'Missing'}
+                        </span>
+                    </div>
+                    ${doc.path ? `
+                        <div class="flex space-x-2">
+                            <button onclick="viewDocument('${doc.path}')" class="action-btn btn-view text-xs">
+                                <i class="fas fa-eye mr-1"></i>View
+                            </button>
+                        </div>
+                    ` : `
+                        <p class="text-sm text-gray-500">Document not uploaded</p>
+                    `}
+                </div>
+            `).join('');
+
+            document.getElementById('documents-content').innerHTML = documentsHtml;
+        }
+
+        // Update verification tab
+        function updateVerificationTab(seller) {
+            const verificationHtml = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Email Verification</span>
+                            <i class="fas ${seller.verification.email_verified ? 'fa-check-circle text-green-500' : 'fa-times-circle text-red-500'} text-xl"></i>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-2">${seller.verification.email_verified ? 'Verified' : 'Not verified'}</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Application Status</span>
+                            <i class="fas ${seller.status_info.status === 'approved' ? 'fa-check-circle text-green-500' : 'fa-clock text-yellow-500'} text-xl"></i>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-2">${seller.status_info.status.replace('_', ' ').toUpperCase()}</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Documents Verification</span>
+                            <i class="fas ${seller.verification.documents_verified ? 'fa-check-circle text-green-500' : 'fa-times-circle text-red-500'} text-xl"></i>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-2">${seller.verification.documents_verified ? 'Verified' : 'Not verified'}</p>
+                    </div>
+                </div>
+
+                ${seller.verification.verification_notes ? `
+                    <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-lg">
+                        <h4 class="font-medium text-yellow-800 mb-2">Verification Notes</h4>
+                        <p class="text-yellow-700">${seller.verification.verification_notes}</p>
+                    </div>
+                ` : ''}
+
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h4 class="font-medium text-gray-800 mb-3">Status History</h4>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm">Current Status:</span>
+                            <span class="status-badge status-${seller.status_info.status}">${seller.status_info.status.replace('_', ' ').toUpperCase()}</span>
+                        </div>
+                        ${seller.status_info.reviewed_by ? `
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Reviewed By:</span>
+                                <span class="text-sm font-medium">${seller.status_info.reviewed_by}</span>
+                            </div>
+                        ` : ''}
+                        ${seller.status_info.reviewed_at ? `
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Reviewed At:</span>
+                                <span class="text-sm font-medium">${new Date(seller.status_info.reviewed_at).toLocaleString()}</span>
+                            </div>
+                        ` : ''}
+                        ${seller.status_info.status_reason ? `
+                            <div class="mt-3">
+                                <span class="text-sm font-medium">Reason:</span>
+                                <p class="text-sm text-gray-600 mt-1">${seller.status_info.status_reason}</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('verification-content').innerHTML = verificationHtml;
+
+            // Set current status in select
+            document.getElementById('new-status-select').value = seller.status_info.status;
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('nepalcart_admin_session');
+                sessionStorage.removeItem('nepalcart_admin_session');
+                window.location.href = 'admin_login.html';
+            }
+        }
+
+        // Global variables
+        let currentSellerData = null;
+        let currentPage = 1;
+        let sellerMap = null;
+
+        // Load seller applications from database
+        async function loadSellerApplications(page = 1) {
+            const tbody = document.getElementById('sellers-table-body');
+
+            // Show loading state
+            tbody.innerHTML = `
+                <tr id="loading-row">
+                    <td colspan="6" class="px-6 py-8 text-center">
+                        <div class="flex items-center justify-center">
+                            <i class="fas fa-spinner fa-spin text-blue-600 text-xl mr-3"></i>
+                            <span class="text-gray-600">Loading seller applications...</span>
+                        </div>
+                    </td>
+                </tr>
+            `;
+
+            try {
+                const status = document.getElementById('status-filter').value;
+                const search = document.getElementById('search-input').value;
+
+                let response, data;
+
+                // Try simple test API first
+                try {
+                    // Add cache-busting timestamp to ensure fresh data
+                    const timestamp = new Date().getTime();
+                    response = await fetch(`simple_test.php?test=applications&_t=${timestamp}`);
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+
+                    const responseText = await response.text();
+                    console.log('Simple API Response:', responseText); // Debug log
+
+                    // Check if response is valid JSON
+                    if (!responseText.trim().startsWith('{')) {
+                        throw new Error('Invalid JSON response: ' + responseText.substring(0, 100));
+                    }
+
+                    data = JSON.parse(responseText);
+
+                    if (data.success) {
+                        displaySellerApplications(data.data);
+                        updatePagination(data.pagination);
+                        currentPage = page;
+                        showNotification(`Loaded ${data.data.length} seller applications from database`, 'success');
+                        return; // Success, exit function
+                    } else {
+                        throw new Error(data.message || 'API returned error');
+                    }
+                } catch (apiError) {
+                    console.error('Simple API failed:', apiError.message);
+                    showNotification('Failed to load applications: ' + apiError.message, 'error');
+                    throw apiError;
+                }
+            } catch (error) {
+                console.error('Error loading seller applications:', error);
+
+                // Show error state
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-6 py-8 text-center">
+                            <div class="text-red-600">
+                                <i class="fas fa-exclamation-triangle text-4xl mb-4"></i>
+                                <p class="font-semibold mb-2">Failed to load seller applications</p>
+                                <p class="text-sm text-gray-600 mb-4">${error.message}</p>
+                                <button onclick="loadSellerApplications()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                                    <i class="fas fa-redo mr-2"></i>Try Again
+                                </button>
+                                <button onclick="window.open('debug.php', '_blank')" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition ml-2">
+                                    <i class="fas fa-bug mr-2"></i>Debug Info
+                                </button>
+                                <button onclick="window.open('simple_test.php', '_blank')" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition ml-2">
+                                    <i class="fas fa-flask mr-2"></i>Test API
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+
+                showNotification('Failed to load seller applications. Check console for details.', 'error');
+            }
+        }
+
+        // Load demo data as fallback
+        function loadDemoData() {
+            const demoData = [
+                {
+                    id: 1,
+                    business_name: 'Tech Store Nepal',
+                    business_type: 'Electronics & Gadgets',
+                    owner_name: 'Ram Sharma',
+                    business_email: 'contact@techstorenepal.com',
+                    location: { municipality: 'Kathmandu Metropolitan City', district: 'Kathmandu' },
+                    status: 'pending',
+                    formatted_date: 'Jan 15, 2024'
+                },
+                {
+                    id: 2,
+                    business_name: 'Fashion Hub',
+                    business_type: 'Clothing & Accessories',
+                    owner_name: 'Sita Poudel',
+                    business_email: 'info@fashionhub.com.np',
+                    location: { municipality: 'Pokhara Metropolitan City', district: 'Kaski' },
+                    status: 'approved',
+                    formatted_date: 'Jan 12, 2024'
+                },
+                {
+                    id: 3,
+                    business_name: 'Local Crafts',
+                    business_type: 'Handicrafts & Art',
+                    owner_name: 'Hari Thapa',
+                    business_email: 'hello@localcrafts.np',
+                    location: { municipality: 'Biratnagar Metropolitan City', district: 'Morang' },
+                    status: 'rejected',
+                    formatted_date: 'Jan 10, 2024'
+                }
+            ];
+
+            displaySellerApplications(demoData);
+            updatePagination({
+                current_page: 1,
+                total_pages: 1,
+                total_count: 3,
+                limit: 10,
+                has_next: false,
+                has_prev: false
+            });
+
+            showNotification('Demo data loaded successfully!', 'success');
+        }
+
+        // Display seller applications in table
+        function displaySellerApplications(applications) {
+            const tbody = document.getElementById('sellers-table-body');
+
+            if (applications.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-6 py-8 text-center text-gray-500">
+                            <i class="fas fa-inbox text-4xl mb-4"></i>
+                            <p>No seller applications found</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = applications.map(app => `
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div>
+                            <div class="text-sm font-medium text-gray-900">${app.business_name}</div>
+                            <div class="text-sm text-gray-500">${app.business_type}</div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${app.owner_name}</div>
+                        <div class="text-sm text-gray-500">${app.business_email}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        ${app.location.municipality}, ${app.location.district}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="status-badge status-${app.status}">${app.status.replace('_', ' ').toUpperCase()}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${app.formatted_date}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                        <button class="action-btn btn-view" onclick="viewSellerDetails(${app.id})">
+                            <i class="fas fa-eye mr-1"></i>View
+                        </button>
+                        ${getActionButtons(app.status, app.id)}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Get action buttons based on status
+        function getActionButtons(status, sellerId) {
+            switch (status) {
+                case 'pending':
+                case 'under_review':
+                    return `
+                        <button class="action-btn btn-approve" onclick="updateSellerStatus(${sellerId}, 'approved')">
+                            <i class="fas fa-check mr-1"></i>Approve
+                        </button>
+                        <button class="action-btn btn-reject" onclick="updateSellerStatus(${sellerId}, 'rejected')">
+                            <i class="fas fa-times mr-1"></i>Reject
+                        </button>
+                    `;
+                case 'approved':
+                    return `
+                        <button class="action-btn btn-view" onclick="viewSellerDashboard(${sellerId})">
+                            <i class="fas fa-external-link-alt mr-1"></i>Dashboard
+                        </button>
+                        <button class="action-btn btn-reject" onclick="updateSellerStatus(${sellerId}, 'suspended')">
+                            <i class="fas fa-ban mr-1"></i>Suspend
+                        </button>
+                    `;
+                case 'rejected':
+                    return `
+                        <button class="action-btn btn-approve" onclick="updateSellerStatus(${sellerId}, 'under_review')">
+                            <i class="fas fa-redo mr-1"></i>Reconsider
+                        </button>
+                    `;
+                case 'suspended':
+                    return `
+                        <button class="action-btn btn-approve" onclick="updateSellerStatus(${sellerId}, 'approved')">
+                            <i class="fas fa-check mr-1"></i>Reactivate
+                        </button>
+                    `;
+                default:
+                    return '';
+            }
+        }
+
+        // Update pagination
+        function updatePagination(pagination) {
+            document.getElementById('showing-from').textContent = ((pagination.current_page - 1) * pagination.limit) + 1;
+            document.getElementById('showing-to').textContent = Math.min(pagination.current_page * pagination.limit, pagination.total_count);
+            document.getElementById('total-count').textContent = pagination.total_count;
+            document.getElementById('page-info').textContent = `Page ${pagination.current_page} of ${pagination.total_pages}`;
+
+            document.getElementById('prev-page').disabled = !pagination.has_prev;
+            document.getElementById('next-page').disabled = !pagination.has_next;
+        }
+
+        // Change page
+        function changePage(direction) {
+            const newPage = currentPage + direction;
+            loadSellerApplications(newPage);
+        }
+
+        // Handle search keypress
+        function handleSearchKeypress(event) {
+            if (event.key === 'Enter') {
+                loadSellerApplications(1);
+            }
+        }
+
+        // View seller details
+        async function viewSellerDetails(sellerId) {
+            try {
+                showNotification('Loading seller details...', 'info');
+
+                const response = await fetch(`get_seller_details.php?id=${sellerId}`);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const responseText = await response.text();
+                console.log('Seller Details Response:', responseText.substring(0, 300)); // Debug log
+
+                // Check if response is valid JSON
+                if (!responseText.trim().startsWith('{')) {
+                    throw new Error('Invalid JSON response: ' + responseText.substring(0, 100));
+                }
+
+                const data = JSON.parse(responseText);
+
+                if (data.success) {
+                    currentSellerData = data.data;
+                    showSellerModal(data.data);
+                    showNotification('Seller details loaded successfully', 'success');
+                } else {
+                    throw new Error(data.message || 'Failed to load seller details');
+                }
+            } catch (error) {
+                console.error('Error loading seller details:', error);
+
+                // Fallback to demo data
+                const demoSellerData = {
+                    id: sellerId,
+                    business_info: {
+                        business_name: 'Demo Business',
+                        business_type: 'Demo Type',
+                        business_description: 'This is demo data shown because the database connection failed.',
+                        business_email: 'demo@example.com',
+                        business_phone: '9800000000',
+                        website_url: 'https://demo.com',
+                        established_year: '2020'
+                    },
+                    owner_info: {
+                        owner_name: 'Demo Owner',
+                        owner_phone: '9800000001',
+                        owner_email: 'owner@demo.com',
+                        owner_address: 'Demo Address'
+                    },
+                    business_registration: {
+                        registration_number: 'DEMO-REG-001',
+                        pan_number: '123456789',
+                        vat_number: 'VAT-123456',
+                        registration_date: '2020-01-01'
+                    },
+                    location: {
+                        province: 'Bagmati',
+                        district: 'Kathmandu',
+                        municipality: 'Kathmandu Metropolitan City',
+                        ward_number: 1,
+                        street_address: 'Demo Street',
+                        latitude: 27.7172,
+                        longitude: 85.3240,
+                        full_address: 'Demo Street, Ward 1, Kathmandu Metropolitan City, Kathmandu, Bagmati'
+                    },
+                    documents: {
+                        business_certificate: null,
+                        citizenship_certificate: null,
+                        pan_certificate: null,
+                        vat_certificate: null,
+                        business_logo: null
+                    },
+                    verification: {
+                        email_verified: false,
+                        phone_verified: false,
+                        documents_verified: false,
+                        verification_notes: 'Demo mode - no actual verification'
+                    },
+                    status_info: {
+                        status: 'pending',
+                        status_reason: 'Demo data',
+                        reviewed_by: null,
+                        reviewed_at: null
+                    },
+                    timestamps: {
+                        created_at: '2024-01-15 10:30:00',
+                        updated_at: '2024-01-15 10:30:00',
+                        formatted_created: 'January 15, 2024 at 10:30 AM',
+                        formatted_updated: null,
+                        time_ago: '5 days ago'
+                    },
+                    statistics: {
+                        days_since_application: 5,
+                        application_completeness: {
+                            required_fields: { completed: 8, total: 12, percentage: 66.7 },
+                            optional_fields: { completed: 2, total: 8, percentage: 25.0 },
+                            overall: { percentage: 50.0, status: 'fair' }
+                        }
+                    }
+                };
+
+                currentSellerData = demoSellerData;
+                showSellerModal(demoSellerData);
+                showNotification('Showing demo data due to connection error', 'warning');
+            }
+        }
+
+        // User management functions
+        function viewUserDetails(userId) {
+            alert(`Viewing user details for: ${userId}\n\nThis would show:\n• Profile information\n• Order history\n• Account activity\n• Preferences`);
+        }
+
+        function suspendUser(userId) {
+            if (confirm('Are you sure you want to suspend this user?')) {
+                alert(`User ${userId} has been suspended successfully!`);
+                console.log(`User suspended: ${userId}`);
+            }
+        }
+
+        // View seller dashboard
+        function viewSellerDashboard(sellerId) {
+            const dashboardUrl = `../Seller/seller_dashboard.php?id=${sellerId}`;
+            window.open(dashboardUrl, '_blank');
+        }
+
+        // Product management functions
+        function viewProductDetails(productId) {
+            alert(`Viewing product details for: ${productId}\n\nThis would show:\n• Product information\n• Images and descriptions\n• Pricing and inventory\n• Seller details\n• Reviews and ratings`);
+        }
+
+        function hideProduct(productId) {
+            if (confirm('Are you sure you want to hide this product from the marketplace?')) {
+                alert(`Product ${productId} has been hidden successfully!`);
+                console.log(`Product hidden: ${productId}`);
+            }
+        }
+
+        // Order management functions
+        function viewOrderDetails(orderId) {
+            alert(`Viewing order details for: ${orderId}\n\nThis would show:\n• Order items and quantities\n• Customer information\n• Shipping details\n• Payment status\n• Order timeline`);
+        }
+
+        // Dashboard data refresh
+        function refreshDashboardData() {
+            console.log('Refreshing dashboard data...');
+            // In a real application, this would fetch fresh data from the API
+            alert('Dashboard data refreshed successfully!');
+        }
+
+        // Export functions
+        function exportData(type) {
+            alert(`Exporting ${type} data...\n\nThis would generate and download a CSV/Excel file with the requested data.`);
+        }
+
+        // Notification functions
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 p-4 rounded-lg shadow-lg z-50 ${
+                type === 'success' ? 'bg-green-500 text-white' :
+                type === 'error' ? 'bg-red-500 text-white' :
+                type === 'warning' ? 'bg-yellow-500 text-black' :
+                'bg-blue-500 text-white'
+            }`;
+            notification.textContent = message;
+
+            document.body.appendChild(notification);
+
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 3000);
+        }
+
+        // Search functionality
+        function performSearch(searchTerm, section) {
+            console.log(`Searching for "${searchTerm}" in ${section} section`);
+            // In a real application, this would filter the table data
+            showNotification(`Searching for "${searchTerm}" in ${section}...`);
+        }
+
+        // Filter functionality
+        function applyFilter(filterValue, section) {
+            console.log(`Applying filter "${filterValue}" to ${section} section`);
+            // In a real application, this would filter the table data
+            showNotification(`Filter "${filterValue}" applied to ${section}`);
+        }
+
+        // Show seller modal
+        function showSellerModal(seller) {
+            // Update modal header
+            document.getElementById('modal-business-name').textContent = seller.business_info.business_name;
+            document.getElementById('modal-business-type').textContent = seller.business_info.business_type;
+            document.getElementById('modal-status-badge').textContent = seller.status_info.status.replace('_', ' ').toUpperCase();
+            document.getElementById('modal-status-badge').className = `status-badge status-${seller.status_info.status}`;
+            document.getElementById('modal-time-ago').textContent = seller.timestamps.time_ago;
+
+            // Update overview tab
+            updateOverviewTab(seller);
+
+            // Update business tab
+            updateBusinessTab(seller);
+
+            // Update location tab
+            updateLocationTab(seller);
+
+            // Update documents tab
+            updateDocumentsTab(seller);
+
+            // Update verification tab
+            updateVerificationTab(seller);
+
+            // Show modal
+            document.getElementById('seller-details-modal').classList.remove('hidden');
+        }
+
+        // Close seller modal
+        function closeSellerModal() {
+            document.getElementById('seller-details-modal').classList.add('hidden');
+            if (sellerMap) {
+                sellerMap.remove();
+                sellerMap = null;
+            }
+        }
+
+        // Show modal tab
+        function showModalTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.modal-tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.modal-tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(`modal-${tabName}-tab`).classList.remove('hidden');
+            document.getElementById(`modal-${tabName}-tab`).classList.add('active');
+
+            // Add active class to clicked button
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+
+            // Initialize map if location tab is shown
+            if (tabName === 'location' && currentSellerData && !sellerMap) {
+                setTimeout(() => initSellerMap(), 100);
+            }
+        }
+
+        // Update overview tab
+        function updateOverviewTab(seller) {
+            const summaryHtml = `
+                <div class="info-item">
+                    <span class="info-label">Business Name:</span>
+                    <span class="info-value">${seller.business_info.business_name}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Owner:</span>
+                    <span class="info-value">${seller.owner_info.owner_name}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Email:</span>
+                    <span class="info-value">${seller.business_info.business_email}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Phone:</span>
+                    <span class="info-value">${seller.business_info.business_phone}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location:</span>
+                    <span class="info-value">${seller.location.full_address}</span>
+                </div>
+            `;
+
+            const progressHtml = `
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600">Completeness:</span>
+                    <span class="font-medium">${seller.statistics.application_completeness.overall.percentage}%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-blue-600 h-2 rounded-full" style="width: ${seller.statistics.application_completeness.overall.percentage}%"></div>
+                </div>
+                <div class="space-y-2 text-sm">
+                    <div class="flex items-center">
+                        <i class="fas ${seller.verification.email_verified ? 'fa-check-circle text-green-500' : 'fa-times-circle text-red-500'} mr-2"></i>
+                        <span>Email Verified</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas ${seller.verification.documents_verified ? 'fa-check-circle text-green-500' : 'fa-times-circle text-red-500'} mr-2"></i>
+                        <span>Documents Uploaded</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas ${seller.status_info.status === 'approved' ? 'fa-check-circle text-green-500' : 'fa-clock text-yellow-500'} mr-2"></i>
+                        <span>Application ${seller.status_info.status === 'approved' ? 'Approved' : 'Under Review'}</span>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('overview-summary').innerHTML = summaryHtml;
+            document.getElementById('overview-progress').innerHTML = progressHtml;
+        }
+
+        // Update business tab
+        function updateBusinessTab(seller) {
+            const businessHtml = `
+                <div class="info-item">
+                    <span class="info-label">Business Name:</span>
+                    <span class="info-value">${seller.business_info.business_name}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Business Type:</span>
+                    <span class="info-value">${seller.business_info.business_type}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Description:</span>
+                    <span class="info-value">${seller.business_info.business_description || 'Not provided'}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Website:</span>
+                    <span class="info-value">${seller.business_info.website_url || 'Not provided'}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Established:</span>
+                    <span class="info-value">${seller.business_info.established_year || 'Not provided'}</span>
+                </div>
+            `;
+
+            const registrationHtml = `
+                <div class="info-item">
+                    <span class="info-label">Registration Number:</span>
+                    <span class="info-value">${seller.business_registration.registration_number}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">PAN Number:</span>
+                    <span class="info-value">${seller.business_registration.pan_number}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">VAT Number:</span>
+                    <span class="info-value">${seller.business_registration.vat_number || 'Not provided'}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Registration Date:</span>
+                    <span class="info-value">${seller.business_registration.registration_date || 'Not provided'}</span>
+                </div>
+            `;
+
+            document.getElementById('business-info-content').innerHTML = businessHtml;
+            document.getElementById('registration-info-content').innerHTML = registrationHtml;
+        }
+
+        // Update seller status
+        async function updateSellerStatus(sellerId, newStatus, reason = '') {
+            if (!reason) {
+                reason = prompt(`Please enter a reason for ${newStatus.replace('_', ' ')}ing this seller:`);
+                if (!reason) return; // User cancelled
+            }
+
+            try {
+                // Show loading state
+                showNotification(`Updating seller status to ${newStatus}...`, 'info');
+                
+                // Disable action buttons to prevent multiple clicks
+                const actionButtons = document.querySelectorAll('.action-btn');
+                actionButtons.forEach(btn => btn.disabled = true);
+                
+                // First update the seller status
+                const response = await fetch('update_seller_status.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        seller_id: sellerId,
+                        status: newStatus,
+                        reason: reason,
+                        admin_email: 'admindon@gmail.com'
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Send appropriate message to seller
+                    showNotification(`Status updated successfully! Sending notification...`, 'info');
+                    const messageSent = await sendStatusMessage(sellerId, newStatus, reason);
+                    
+                    if (messageSent) {
+                        showNotification(`✅ Seller status updated to ${newStatus.replace('_', ' ')} and notification sent!`, 'success');
+                    } else {
+                        showNotification(`⚠️ Seller status updated to ${newStatus.replace('_', ' ')} but failed to send notification.`, 'warning');
+                    }
+
+                    // Show email notification info
+                    if (data.email_sent) {
+                        showNotification(`📧 Email notification sent to seller successfully!`, 'info');
+                    }
+
+                    // Refresh the seller applications immediately
+                    showNotification(`🔄 Refreshing seller list...`, 'info');
+                    await loadSellerApplications(currentPage);
+
+                    // If modal is open, close it
+                    if (!document.getElementById('seller-details-modal').classList.contains('hidden')) {
+                        closeSellerModal();
+                    }
+
+                    // If approved, show seller dashboard link
+                    if (newStatus === 'approved') {
+                        setTimeout(() => {
+                            showNotification(`🎉 Seller account created! You can now view their dashboard.`, 'success');
+                        }, 2000);
+                    }
+                } else {
+                    showNotification('❌ Failed to update seller status: ' + data.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error updating seller status:', error);
+                showNotification('❌ Error updating seller status: ' + error.message, 'error');
+            } finally {
+                // Re-enable action buttons
+                const actionButtons = document.querySelectorAll('.action-btn');
+                actionButtons.forEach(btn => btn.disabled = false);
+            }
+        }
+
+        // Update seller status from modal
+        function updateSellerStatusFromModal(newStatus) {
+            if (!currentSellerData) return;
+
+            const reason = prompt(`Please enter a reason for ${newStatus.replace('_', ' ')}ing this seller:`);
+            if (!reason) return;
+
+            updateSellerStatus(currentSellerData.id, newStatus, reason);
+        }
+
+        // Submit status update from form
+        function submitStatusUpdate() {
+            if (!currentSellerData) return;
+
+            const newStatus = document.getElementById('new-status-select').value;
+            const reason = document.getElementById('status-reason').value.trim();
+
+            if (!reason) {
+                showNotification('Please enter a reason for the status change.', 'warning');
+                return;
+            }
+
+            updateSellerStatus(currentSellerData.id, newStatus, reason);
+        }
+
+        // View document
+        function viewDocument(documentPath) {
+            if (documentPath && documentPath !== 'null' && documentPath !== null && documentPath.trim() !== '') {
+                console.log('Original document path:', documentPath);
+
+                // Clean the path and try multiple possible paths
+                const cleanPath = documentPath.replace(/^\.\.\//, '').replace(/^\//, '');
+                const possiblePaths = [
+                    `http://localhost/NepalCart/${cleanPath}`, // Full URL - most likely to work
+                    `../../${cleanPath}`, // Relative to admin folder
+                    `/${cleanPath}`, // From document root
+                    documentPath, // Original path as fallback
+                ];
+
+                console.log('Trying paths:', possiblePaths);
+
+                // Show document in modal
+                showDocumentModal(documentPath, possiblePaths);
+            } else {
+                showNotification('Document path not available', 'error');
+            }
+        }
+
+        // Show document in modal
+        function showDocumentModal(originalPath, possiblePaths) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-4';
+            modal.innerHTML = `
+                <div class="bg-gray-900 rounded-lg w-full h-full max-w-[95vw] max-h-[95vh] flex flex-col shadow-2xl">
+                    <div class="flex justify-between items-center p-3 bg-gray-800 rounded-t-lg border-b border-gray-600 flex-shrink-0">
+                        <h3 class="text-lg font-semibold text-white">📄 Document Viewer</h3>
+                        <div class="flex items-center space-x-3">
+                            <div class="flex items-center space-x-1 bg-gray-700 rounded-lg px-2 py-1 border border-gray-600">
+                                <button onclick="zoomOut()" class="text-white hover:text-blue-400 px-2 py-1 rounded transition-colors duration-200 hover:bg-gray-600" title="Zoom Out (-)">
+                                    <i class="fas fa-search-minus text-sm"></i>
+                                </button>
+                                <span id="zoom-level" class="text-white text-xs font-mono min-w-[45px] text-center bg-gray-800 px-2 py-1 rounded">100%</span>
+                                <button onclick="zoomIn()" class="text-white hover:text-blue-400 px-2 py-1 rounded transition-colors duration-200 hover:bg-gray-600" title="Zoom In (+)">
+                                    <i class="fas fa-search-plus text-sm"></i>
+                                </button>
+                                <button onclick="viewOriginalSize()" class="text-white hover:text-purple-400 px-2 py-1 rounded transition-colors duration-200 hover:bg-gray-600" title="Original Size (1:1)">
+                                    <i class="fas fa-eye text-sm"></i>
+                                </button>
+                                <button onclick="fitToScreen()" class="text-white hover:text-yellow-400 px-2 py-1 rounded transition-colors duration-200 hover:bg-gray-600" title="Fit to Screen (F)">
+                                    <i class="fas fa-compress-arrows-alt text-sm"></i>
+                                </button>
+                                <button onclick="resetZoom()" class="text-white hover:text-green-400 px-2 py-1 rounded transition-colors duration-200 hover:bg-gray-600" title="Reset Zoom (0)">
+                                    <i class="fas fa-home text-sm"></i>
+                                </button>
+                            </div>
+                            <button onclick="this.closest('.fixed').remove()" class="text-white hover:text-red-400 px-2 py-1 rounded transition-colors duration-200 hover:bg-red-600">
+                                <i class="fas fa-times text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="document-content" class="flex-1 overflow-auto bg-gray-700 rounded-b-lg flex items-center justify-center min-h-0">
+                        <div class="text-center">
+                            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-white mx-auto mb-3"></div>
+                            <p class="text-white">Loading document...</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+
+            // Initialize zoom variables
+            window.currentZoom = 1.5; // Start with 150% for better quality and readability
+            window.documentModal = modal;
+
+            // Try to load the document
+            tryLoadDocument(possiblePaths, 0, modal);
+        }
+
+        // Try loading document from different paths
+        function tryLoadDocument(paths, index, modal) {
+            console.log('Trying to load document:', paths[index], 'Index:', index);
+
+            if (index >= paths.length) {
+                document.getElementById('document-content').innerHTML = `
+                    <div class="text-center text-white">
+                        <i class="fas fa-exclamation-triangle text-yellow-400 text-4xl mb-4"></i>
+                        <h4 class="text-lg font-semibold mb-2">Document Not Found</h4>
+                        <p class="text-gray-300 mb-4">Could not load the document from any available path.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const currentPath = paths[index];
+            console.log('Current path being tested:', currentPath);
+
+            // Check if it's an image
+            if (currentPath.match(/\.(jpg|jpeg|png|gif|bmp|webp)$/i)) {
+                console.log('Loading image from:', currentPath);
+                const img = new Image();
+
+                img.onload = function() {
+                    console.log('Image loaded successfully:', currentPath);
+                    console.log('Image dimensions:', img.naturalWidth, 'x', img.naturalHeight);
+
+                    // Calculate optimal initial size
+                    const containerWidth = window.innerWidth * 0.9;
+                    const containerHeight = window.innerHeight * 0.8;
+                    const imageAspectRatio = img.naturalWidth / img.naturalHeight;
+                    const containerAspectRatio = containerWidth / containerHeight;
+
+                    let optimalWidth, optimalHeight;
+                    if (imageAspectRatio > containerAspectRatio) {
+                        // Image is wider than container
+                        optimalWidth = Math.min(img.naturalWidth, containerWidth);
+                        optimalHeight = optimalWidth / imageAspectRatio;
+                    } else {
+                        // Image is taller than container
+                        optimalHeight = Math.min(img.naturalHeight, containerHeight);
+                        optimalWidth = optimalHeight * imageAspectRatio;
+                    }
+
+                    document.getElementById('document-content').innerHTML = `
+                        <div id="document-container" class="w-full h-full overflow-auto bg-gray-800 flex items-center justify-center p-4"
+                             style="cursor: grab;">
+                            <div class="bg-white p-4 rounded-lg shadow-2xl border-2 border-gray-300">
+                                <img id="document-image" src="${currentPath}" alt="Document"
+                                     style="display: block;
+                                            width: ${optimalWidth}px;
+                                            height: ${optimalHeight}px;
+                                            transform: scale(${window.currentZoom});
+                                            transform-origin: center center;
+                                            image-rendering: -webkit-optimize-contrast;
+                                            image-rendering: -moz-crisp-edges;
+                                            image-rendering: crisp-edges;
+                                            image-rendering: pixelated;
+                                            -ms-interpolation-mode: nearest-neighbor;
+                                            transition: transform 0.2s ease-in-out;
+                                            max-width: none;
+                                            max-height: none;">
+                            </div>
+                        </div>
+                    `;
+
+                    // Setup zoom and drag functionality
+                    setupDocumentInteraction();
+
+                    // Update zoom level display
+                    updateZoom();
+                };
+
+                img.onerror = function() {
+                    console.log('Failed to load image:', currentPath);
+                    tryLoadDocument(paths, index + 1, modal);
+                };
+
+                // Set a timeout to prevent infinite loading
+                setTimeout(() => {
+                    if (!img.complete) {
+                        console.log('Image loading timeout for:', currentPath);
+                        tryLoadDocument(paths, index + 1, modal);
+                    }
+                }, 5000);
+
+                img.src = currentPath;
+            } else {
+                // For PDFs and other documents, try to open in iframe
+                const iframe = document.createElement('iframe');
+                iframe.src = currentPath;
+                iframe.style.width = '100%';
+                iframe.style.height = '500px';
+                iframe.style.border = '1px solid #ddd';
+                iframe.style.borderRadius = '4px';
+
+                iframe.onload = function() {
+                    document.getElementById('document-content').innerHTML = `
+                        <div>
+                            <p class="text-green-600 mb-4">✅ Document loaded successfully from: ${currentPath}</p>
+                            <div class="border rounded">
+                                ${iframe.outerHTML}
+                            </div>
+                            <p class="text-sm text-gray-500 mt-2">If the document doesn't display properly, <a href="${currentPath}" target="_blank" class="text-blue-600 hover:underline">click here to open in new tab</a>.</p>
+                        </div>
+                    `;
+                };
+
+                iframe.onerror = function() {
+                    tryLoadDocument(paths, index + 1, modal);
+                };
+
+                // Set a timeout for iframe loading
+                setTimeout(() => {
+                    if (iframe.contentDocument === null) {
+                        tryLoadDocument(paths, index + 1, modal);
+                    }
+                }, 3000);
+            }
+        }
+
+        // Check database setup
+        async function checkDatabaseSetup() {
+            try {
+                const response = await fetch('check_database.php');
+                const data = await response.json();
+
+                if (data.success) {
+                    console.log('Database setup:', data);
+                    showNotification(`Database ready! Found ${data.database_info.total_applications} seller applications`, 'success');
+                    return true;
+                } else {
+                    console.error('Database setup failed:', data);
+                    showNotification('Database setup failed: ' + data.message, 'error');
+                    return false;
+                }
+            } catch (error) {
+                console.error('Database check failed:', error);
+                showNotification('Could not check database. Please ensure your web server is running.', 'error');
+                return false;
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async function() {
+            if (checkAdminAuth()) {
+                console.log('Admin authenticated successfully');
+
+                // Check database setup first
+                const dbReady = await checkDatabaseSetup();
+
+                // Load seller applications when on sellers section
+                if (document.getElementById('sellers').classList.contains('content-section')) {
+                    if (dbReady) {
+                        loadSellerApplications();
+                    }
+                }
+
+                // Show welcome notification
+                setTimeout(() => {
+                    showNotification('Welcome to NepalCart Admin Panel!', 'success');
+                }, 2000);
+            }
+        });
+
+        // Zoom functionality for document viewer
+        function zoomIn() {
+            const image = document.getElementById('document-image');
+            if (!image || window.currentZoom >= 5) return;
+
+            window.currentZoom += 0.25;
+            const newWidth = image.naturalWidth * window.currentZoom;
+            const newHeight = image.naturalHeight * window.currentZoom;
+
+            image.style.width = newWidth + 'px';
+            image.style.height = newHeight + 'px';
+            updateZoom();
+        }
+
+        function zoomOut() {
+            const image = document.getElementById('document-image');
+            if (!image || window.currentZoom <= 0.25) return;
+
+            window.currentZoom -= 0.25;
+            const newWidth = image.naturalWidth * window.currentZoom;
+            const newHeight = image.naturalHeight * window.currentZoom;
+
+            image.style.width = newWidth + 'px';
+            image.style.height = newHeight + 'px';
+            updateZoom();
+        }
+
+        function resetZoom() {
+            // Reset to the optimal calculated size
+            fitToScreen();
+        }
+
+        function viewOriginalSize() {
+            const image = document.getElementById('document-image');
+            if (!image) return;
+
+            // Set image to its natural size (1:1 pixel ratio)
+            image.style.width = image.naturalWidth + 'px';
+            image.style.height = image.naturalHeight + 'px';
+            window.currentZoom = 1;
+            updateZoom();
+
+            // Center the image
+            const container = document.getElementById('document-container');
+            if (container) {
+                container.scrollTo(
+                    (image.naturalWidth - container.clientWidth) / 2,
+                    (image.naturalHeight - container.clientHeight) / 2
+                );
+            }
+        }
+
+        function fitToScreen() {
+            const container = document.getElementById('document-container');
+            const image = document.getElementById('document-image');
+
+            if (!container || !image) return;
+
+            // Calculate the best fit size
+            const containerWidth = container.clientWidth - 40; // Account for padding
+            const containerHeight = container.clientHeight - 40;
+            const imageWidth = image.naturalWidth;
+            const imageHeight = image.naturalHeight;
+
+            const scaleX = containerWidth / imageWidth;
+            const scaleY = containerHeight / imageHeight;
+            const optimalScale = Math.min(scaleX, scaleY);
+
+            // Apply the optimal size directly to the image
+            const newWidth = imageWidth * optimalScale;
+            const newHeight = imageHeight * optimalScale;
+
+            image.style.width = newWidth + 'px';
+            image.style.height = newHeight + 'px';
+            window.currentZoom = 1;
+            updateZoom();
+            container.scrollTo(0, 0);
+        }
+
+        function updateZoom() {
+            const image = document.getElementById('document-image');
+            const zoomLevel = document.getElementById('zoom-level');
+
+            if (image) {
+                image.style.transform = `scale(${window.currentZoom})`;
+            }
+            if (zoomLevel) {
+                zoomLevel.textContent = Math.round(window.currentZoom * 100) + '%';
+            }
+        }
+
+        function setupDocumentInteraction() {
+            const container = document.getElementById('document-container');
+            const image = document.getElementById('document-image');
+
+            if (!container || !image) return;
+
+            let isDragging = false;
+            let startX, startY, scrollLeft, scrollTop;
+
+            // Mouse wheel zoom
+            container.addEventListener('wheel', function(e) {
+                e.preventDefault();
+                if (e.deltaY < 0) {
+                    zoomIn();
+                } else {
+                    zoomOut();
+                }
+            });
+
+            // Drag to pan
+            container.addEventListener('mousedown', function(e) {
+                isDragging = true;
+                startX = e.pageX - container.offsetLeft;
+                startY = e.pageY - container.offsetTop;
+                scrollLeft = container.scrollLeft;
+                scrollTop = container.scrollTop;
+                container.style.cursor = 'grabbing';
+            });
+
+            container.addEventListener('mouseleave', function() {
+                isDragging = false;
+                container.style.cursor = 'grab';
+            });
+
+            container.addEventListener('mouseup', function() {
+                isDragging = false;
+                container.style.cursor = 'grab';
+            });
+
+            container.addEventListener('mousemove', function(e) {
+                if (!isDragging) return;
+                e.preventDefault();
+                const x = e.pageX - container.offsetLeft;
+                const y = e.pageY - container.offsetTop;
+                const walkX = (x - startX) * 2;
+                const walkY = (y - startY) * 2;
+                container.scrollLeft = scrollLeft - walkX;
+                container.scrollTop = scrollTop - walkY;
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (!window.documentModal) return;
+
+                if (e.key === 'Escape') {
+                    window.documentModal.remove();
+                } else if (e.key === '=' || e.key === '+') {
+                    e.preventDefault();
+                    zoomIn();
+                } else if (e.key === '-') {
+                    e.preventDefault();
+                    zoomOut();
+                } else if (e.key === '0') {
+                    e.preventDefault();
+                    resetZoom();
+                } else if (e.key === 'f' || e.key === 'F') {
+                    e.preventDefault();
+                    fitToScreen();
+                } else if (e.key === '1') {
+                    e.preventDefault();
+                    viewOriginalSize();
+                }
+            });
+        }
+
+        // ===== MESSAGING SYSTEM FUNCTIONS =====
+        
+        // Initialize messaging system when messaging section is shown
+        function initializeMessaging() {
+            loadMessageTemplates();
+            loadMessageStats();
+            loadRecentMessages();
+            setupMessageForms();
+        }
+
+        // Load message templates
+        async function loadMessageTemplates() {
+            try {
+                const response = await fetch('message_api.php?action=templates');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const templateSelect = document.getElementById('template-select');
+                    templateSelect.innerHTML = '<option value="">Select a template</option>';
+                    
+                    data.templates.forEach(template => {
+                        const option = document.createElement('option');
+                        option.value = template.id;
+                        option.textContent = template.name;
+                        templateSelect.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading templates:', error);
+            }
+        }
+
+        // Load message statistics
+        async function loadMessageStats() {
+            try {
+                const response = await fetch('message_api.php?action=stats');
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('messages-sent-today').textContent = data.stats.sent_today;
+                    document.getElementById('total-unread').textContent = data.stats.total_unread;
+                    document.getElementById('monthly-messages').textContent = data.stats.by_type.reduce((sum, type) => sum + type.count, 0);
+                }
+            } catch (error) {
+                console.error('Error loading message stats:', error);
+            }
+        }
+
+        // Load recent messages
+        async function loadRecentMessages() {
+            try {
+                const response = await fetch('message_api.php?action=recent&limit=10');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayRecentMessages(data.messages);
+                }
+            } catch (error) {
+                console.error('Error loading recent messages:', error);
+            }
+        }
+
+        // Display recent messages in table
+        function displayRecentMessages(messages) {
+            const tbody = document.getElementById('recent-messages-table');
+            
+            if (messages.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-6 py-8 text-center text-gray-500">
+                            <i class="fas fa-envelope text-2xl mb-2"></i>
+                            <p>No messages sent yet</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = messages.map(message => `
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-blue-600 text-sm"></i>
+                            </div>
+                            <div class="ml-3">
+                                <div class="text-sm font-medium text-gray-900">ID: ${message.recipient_id}</div>
+                                <div class="text-sm text-gray-500">${message.recipient_type_name}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${message.subject}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 py-1 text-xs font-medium rounded-full bg-${getMessageTypeColor(message.message_type)}-100 text-${getMessageTypeColor(message.message_type)}-800">
+                            ${message.message_type}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 py-1 text-xs font-medium rounded-full bg-${getPriorityColor(message.priority)}-100 text-${getPriorityColor(message.priority)}-800">
+                            ${message.priority}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${new Date(message.created_at).toLocaleDateString()}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800">
+                            Sent
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Get message type color
+        function getMessageTypeColor(type) {
+            const colors = {
+                'approval': 'green',
+                'rejection': 'red',
+                'suspension': 'orange',
+                'general': 'blue',
+                'notification': 'purple'
+            };
+            return colors[type] || 'blue';
+        }
+
+        // Get priority color
+        function getPriorityColor(priority) {
+            const colors = {
+                'urgent': 'red',
+                'high': 'orange',
+                'normal': 'green',
+                'low': 'gray'
+            };
+            return colors[priority] || 'gray';
+        }
+
+        // Setup message forms
+        function setupMessageForms() {
+            // Custom message form
+            document.getElementById('custom-message-form').addEventListener('submit', handleCustomMessage);
+            
+            // Template message form
+            document.getElementById('template-message-form').addEventListener('submit', handleTemplateMessage);
+            
+            // Template selection change
+            document.getElementById('template-select').addEventListener('change', handleTemplateChange);
+        }
+
+        // Handle custom message submission
+        async function handleCustomMessage(e) {
+            e.preventDefault();
+            
+            const formData = {
+                recipient_id: document.getElementById('recipient-id').value,
+                recipient_type: document.getElementById('recipient-type').value,
+                subject: document.getElementById('message-subject').value,
+                message: document.getElementById('message-content').value,
+                priority: document.getElementById('message-priority').value
+            };
+
+            if (!formData.recipient_id || !formData.subject || !formData.message) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('message_api.php?action=send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification('Message sent successfully!', 'success');
+                    document.getElementById('custom-message-form').reset();
+                    loadMessageStats();
+                    loadRecentMessages();
+                } else {
+                    showNotification('Failed to send message: ' + data.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error sending message:', error);
+                showNotification('Error sending message. Please try again.', 'error');
+            }
+        }
+
+        // Handle template message submission
+        async function handleTemplateMessage(e) {
+            e.preventDefault();
+            
+            const formData = {
+                recipient_id: document.getElementById('template-recipient-id').value,
+                recipient_type: document.getElementById('template-recipient-type').value,
+                template_id: document.getElementById('template-select').value
+            };
+
+            if (!formData.recipient_id || !formData.template_id) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+
+            // Collect template variables
+            const variables = {};
+            const variableInputs = document.querySelectorAll('#template-variables input');
+            variableInputs.forEach(input => {
+                if (input.value.trim()) {
+                    variables[input.name] = input.value.trim();
+                }
+            });
+
+            try {
+                const response = await fetch('message_api.php?action=send_template', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        ...formData,
+                        variables: variables
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification('Template message sent successfully!', 'success');
+                    document.getElementById('template-message-form').reset();
+                    document.getElementById('template-variables').innerHTML = '';
+                    loadMessageStats();
+                    loadRecentMessages();
+                } else {
+                    showNotification('Failed to send template message: ' + data.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error sending template message:', error);
+                showNotification('Error sending template message. Please try again.', 'error');
+            }
+        }
+
+        // Handle template selection change
+        async function handleTemplateChange(e) {
+            const templateId = e.target.value;
+            const variablesContainer = document.getElementById('template-variables');
+            
+            if (!templateId) {
+                variablesContainer.innerHTML = '';
+                return;
+            }
+
+            try {
+                const response = await fetch('message_api.php?action=templates');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const template = data.templates.find(t => t.id == templateId);
+                    if (template && template.variables) {
+                        const variables = JSON.parse(template.variables);
+                        variablesContainer.innerHTML = variables.map(variable => `
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">${variable.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</label>
+                                <input type="text" name="${variable}" placeholder="Enter ${variable.replace(/_/g, ' ')}" 
+                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        `).join('');
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading template variables:', error);
+            }
+        }
+
+        // Send message from seller management (called when approving/rejecting/suspending)
+        async function sendStatusMessage(sellerId, status, reason = '', additionalInfo = {}) {
+            let templateId;
+            let variables = { ...additionalInfo };
+
+            console.log('sendStatusMessage called with:', { sellerId, status, reason, additionalInfo });
+
+            // Get the user_id from the current seller data or fetch it
+            let sellerData = null;
+            let userId = null;
+
+            // Try to get from currentSellerData first
+            if (currentSellerData && currentSellerData.id === sellerId) {
+                sellerData = currentSellerData;
+                userId = currentSellerData.user_id;
+                console.log('Using currentSellerData:', sellerData);
+            } else {
+                // If not available, we need to fetch the seller data
+                try {
+                    console.log('Fetching seller data for ID:', sellerId);
+                    const response = await fetch(`get_seller_details.php?seller_id=${sellerId}`);
+                    const data = await response.json();
+                    if (data.success && data.seller) {
+                        sellerData = data.seller;
+                        userId = data.seller.user_id;
+                        console.log('Fetched seller data:', sellerData);
+                    } else {
+                        console.error('Failed to fetch seller data:', data);
+                    }
+                } catch (error) {
+                    console.error('Error fetching seller data for messaging:', error);
+                }
+            }
+
+            if (!sellerData || !userId) {
+                console.error('Seller data not found for messaging. sellerData:', sellerData, 'userId:', userId);
+                return false;
+            }
+
+            switch (status) {
+                case 'approved':
+                    templateId = 9; // Seller Approval template (ID from database)
+                    variables.business_name = sellerData.business_name || 'Your Business';
+                    variables.approval_date = new Date().toLocaleDateString();
+                    variables.next_steps = 'You can now access your seller dashboard and start listing products.';
+                    break;
+                case 'rejected':
+                    templateId = 10; // Seller Rejection template (ID from database)
+                    variables.rejection_reason = reason;
+                    variables.reapply_days = '30';
+                    variables.improvement_suggestions = 'Please ensure all required documents are properly uploaded and business information is accurate.';
+                    variables.business_name = sellerData.business_name || 'Your Business';
+                    break;
+                case 'suspended':
+                    templateId = 11; // Account Suspension template (ID from database)
+                    variables.suspension_reason = reason;
+                    variables.suspension_duration = 'Indefinite';
+                    variables.suspension_date = new Date().toLocaleDateString();
+                    variables.review_date = 'TBD';
+                    variables.restoration_requirements = 'Please contact support for account restoration requirements.';
+                    variables.business_name = sellerData.business_name || 'Your Business';
+                    break;
+                default:
+                    return false;
+            }
+
+            try {
+                console.log('Sending template message with:', {
+                    recipient_id: userId,
+                    recipient_type: 'user',
+                    template_id: templateId,
+                    variables: variables
+                });
+
+                const response = await fetch('message_api.php?action=send_template', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        recipient_id: userId, // Send to user_id, not seller_id
+                        recipient_type: 'user', // Always 'user' since sellers are users
+                        template_id: templateId,
+                        variables: variables
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                console.log('Message API response:', data);
+                
+                if (data.success) {
+                    console.log('Message sent successfully');
+                    return true;
+                } else {
+                    console.error('Message API returned error:', data.message);
+                    return false;
+                }
+            } catch (error) {
+                console.error('Error sending status message:', error);
+                return false;
+            }
+        }
+
+
+    </script>
+</body>
+</html>

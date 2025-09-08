@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NepalCart - Your Premier Online Shopping Destination</title>
+    <meta name="description" content="Discover amazing products at NepalCart - from electronics to fashion, food to beauty products. Shop with confidence and enjoy fast delivery across Nepal.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .carousel-slide {
+            transition: transform 0.5s ease-in-out;
+        }
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .category-icon {
+            transition: transform 0.3s ease;
+        }
+        .category-icon:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Enhanced Navigation Bar -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="bg-gray-900 text-white py-2">
+            <div class="container mx-auto px-4 flex justify-between items-center text-sm">
+                <div class="flex items-center space-x-4">
+                    <span><i class="fas fa-phone mr-2"></i>+977-1-4567890</span>
+                    <span><i class="fas fa-envelope mr-2"></i>info@nepalcart.com</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span><i class="fas fa-truck mr-2"></i>Free Delivery on Orders Over Rs. 2000</span>
+                </div>
+            </div>
+        </div>
+        <nav class="container mx-auto flex flex-wrap items-center justify-between p-4">
+            <div class="flex items-center space-x-3">
+                <!-- Logo - You can replace this with an actual logo image -->
+                <div class="relative">
+                    <!-- Option 1: Use this if you have a logo image file -->
+                    <!-- <img src="Images/logo.png" alt="NepalCart Logo" class="h-12 w-auto"> -->
+
+                    <!-- Option 2: CSS-based logo design (currently active) -->
+                    <div class="bg-gradient-to-br from-blue-600 via-purple-600 to-red-500 p-3 rounded-xl shadow-lg">
+                        <div class="flex items-center space-x-1">
+                            <i class="fas fa-shopping-bag text-white text-xl"></i>
+                            <div class="text-white font-bold text-sm">NC</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-bold text-2xl text-gray-800 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">NepalCart</span>
+                    <p class="text-xs text-gray-500 font-medium">Your Shopping Paradise</p>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="hidden md:flex flex-1 max-w-lg mx-8">
+                <div class="flex w-full">
+                    <input type="text" placeholder="Search for products..."
+                           class="flex-1 px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <button class="bg-blue-600 text-white px-6 py-2 rounded-r-lg hover:bg-blue-700 transition flex items-center justify-center">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button id="nav-toggle" class="block md:hidden focus:outline-none">
+                <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+
+            <!-- Navigation Menu -->
+            <div id="nav-menu" class="fixed top-0 right-0 h-full w-[70vw] bg-white z-50 p-8 transform translate-x-full transition-transform duration-300 md:static md:transform-none md:w-auto md:h-auto md:p-0 md:flex md:items-center hidden shadow-lg md:shadow-none">
+                <button id="nav-close" class="absolute top-4 right-4 text-gray-800 focus:outline-none md:hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+                <ul class="flex flex-col md:flex-row md:space-x-6 mt-4 md:mt-0">
+                    <li><a href="index.html" class="block py-2 px-4 text-gray-800 hover:text-blue-600 rounded font-medium transition">Home</a></li>
+                    <li><a href="Components/about.html" class="block py-2 px-4 text-gray-800 hover:text-blue-600 rounded font-medium transition">About Us</a></li>
+                    <li><a href="Components/cart.html" class="flex items-center py-2 px-4 text-gray-800 hover:text-blue-600 rounded font-medium transition">
+                        <i class="fas fa-shopping-cart mr-2"></i>Cart
+                    </a></li>
+                    <li><a href="#contact-us" class="block py-2 px-4 text-gray-800 hover:text-blue-600 rounded font-medium transition">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Authentication Section -->
+            <div id="auth-section" class="flex space-x-3">
+                <!-- Login/Signup Buttons (shown when not logged in) -->
+                <div id="guest-buttons" class="flex space-x-3">
+                    <a href="Components/Login_Signup/login_signup.html?mode=signin" id="login-button" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition font-medium inline-flex items-center">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </a>
+                    <a href="Components/Login_Signup/login_signup.html?mode=signup" id="signup-button" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition font-medium inline-flex items-center">
+                        <i class="fas fa-user-plus mr-2"></i>Sign Up
+                    </a>
+                </div>
+
+                <!-- Profile Section (shown when logged in) -->
+                <div id="user-profile" class="relative" style="display: none;">
+                    <button id="profile-button" class="bg-gray-100 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-200 transition font-medium inline-flex items-center">
+                        <i class="fas fa-user-circle mr-2 text-xl"></i>
+                        <span id="user-name-display">User</span>
+                        <i class="fas fa-chevron-down ml-2"></i>
+                    </button>
+
+                    <!-- Dropdown Menu -->
+                    <div id="profile-dropdown" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-50" style="display: none;">
+                        <div class="py-2">
+                            <div class="px-4 py-2 border-b border-gray-200">
+                                <p class="text-sm font-medium text-gray-900" id="dropdown-user-name">User Name</p>
+                                <p class="text-sm text-gray-500" id="dropdown-user-email">user@email.com</p>
+                            </div>
+                            <a href="#" id="profile-link" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition">
+                                <i class="fas fa-user mr-2"></i>Profile
+                            </a>
+                            <a href="#" id="dashboard-link" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition hidden">
+                                <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                            </a>
+                            <a href="#" id="messages-link" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition">
+                                <i class="fas fa-envelope mr-2"></i>Messages
+                                <span id="message-count" class="ml-2 bg-red-500 text-white text-xs rounded-full px-2 py-1 hidden">0</span>
+                            </a>
+                            <div class="border-t border-gray-200"></div>
+                            <button id="logout-button" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- Hero Section (for guests only) -->
+    <section id="welcome-hero-section" class="hero-gradient text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Welcome to NepalCart</h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">Discover Amazing Products at Unbeatable Prices</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+                <button id="hero-shop-now" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                    Shop Now
+                </button>
+                <button id="hero-learn-more" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition">
+                    Learn More
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- Enhanced Carousel -->
+        <div class="relative w-full max-w-6xl mx-auto overflow-hidden rounded-2xl shadow-2xl group mb-12">
+            <div id="carousel-slides" class="flex w-[500%] h-[50vh]">
+                <!-- Slide 1 - Electronics -->
+                <div class="w-full flex-shrink-0 relative h-full">
+                    <img src="Images/Camera.jpg" alt="Premium Electronics" class="w-full h-full object-cover"/>
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex items-center p-8">
+                        <div class="text-white max-w-md">
+                            <h3 class="text-3xl font-bold mb-2">Premium Electronics</h3>
+                            <p class="text-lg mb-4">Latest cameras, smartphones, and gadgets</p>
+                            <p class="text-2xl font-bold text-yellow-400 mb-4">Starting from Rs. 15,999</p>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition">
+                                <i class="fas fa-shopping-cart mr-2"></i>Shop Electronics
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 - Food & Beverages -->
+                <div class="w-full flex-shrink-0 relative h-full">
+                    <img src="Images/Snacks.jpeg" alt="Delicious Snacks" class="w-full h-full object-cover"/>
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex items-center p-8">
+                        <div class="text-white max-w-md">
+                            <h3 class="text-3xl font-bold mb-2">Gourmet Snacks</h3>
+                            <p class="text-lg mb-4">Premium snacks and beverages for every taste</p>
+                            <p class="text-2xl font-bold text-yellow-400 mb-4">Starting from Rs. 299</p>
+                            <button class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold transition">
+                                <i class="fas fa-shopping-cart mr-2"></i>Shop Food
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 - Fashion -->
+                <div class="w-full flex-shrink-0 relative h-full">
+                    <img src="Images/thumb.jpeg" alt="Fashion Collection" class="w-full h-full object-cover"/>
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex items-center p-8">
+                        <div class="text-white max-w-md">
+                            <h3 class="text-3xl font-bold mb-2">Fashion Collection</h3>
+                            <p class="text-lg mb-4">Trendy clothing and accessories</p>
+                            <p class="text-2xl font-bold text-yellow-400 mb-4">Up to 50% Off</p>
+                            <button class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition">
+                                <i class="fas fa-shopping-cart mr-2"></i>Shop Fashion
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4 - Beauty -->
+                <div class="w-full flex-shrink-0 relative h-full">
+                    <img src="Images/Camera.jpg" alt="Beauty Products" class="w-full h-full object-cover"/>
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex items-center p-8">
+                        <div class="text-white max-w-md">
+                            <h3 class="text-3xl font-bold mb-2">Beauty & Care</h3>
+                            <p class="text-lg mb-4">Premium skincare and cosmetics</p>
+                            <p class="text-2xl font-bold text-yellow-400 mb-4">New Arrivals</p>
+                            <button class="bg-pink-600 hover:bg-pink-700 text-white px-6 py-3 rounded-lg font-semibold transition">
+                                <i class="fas fa-shopping-cart mr-2"></i>Shop Beauty
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 5 - Home & Garden -->
+                <div class="w-full flex-shrink-0 relative h-full">
+                    <img src="Images/Snacks.jpeg" alt="Home & Garden" class="w-full h-full object-cover"/>
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex items-center p-8">
+                        <div class="text-white max-w-md">
+                            <h3 class="text-3xl font-bold mb-2">Home & Garden</h3>
+                            <p class="text-lg mb-4">Transform your living space</p>
+                            <p class="text-2xl font-bold text-yellow-400 mb-4">Free Delivery</p>
+                            <button class="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-lg font-semibold transition">
+                                <i class="fas fa-shopping-cart mr-2"></i>Shop Home
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Arrows -->
+            <button id="carousel-prev" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-sm text-white p-3 rounded-full hover:bg-white/30 transition opacity-0 group-hover:opacity-100">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button id="carousel-next" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-sm text-white p-3 rounded-full hover:bg-white/30 transition opacity-0 group-hover:opacity-100">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Pagination Dots -->
+            <div id="carousel-dots" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex space-x-3">
+                <!-- Dots will be inserted here -->
+            </div>
+        </div>
+
+        <!-- Category Quick Access -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">Shop by Category</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 justify-items-center">
+                <a href="Pages/electronics.html" class="category-icon flex flex-col items-center justify-center text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition cursor-pointer w-full max-w-[200px] group">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-3 group-hover:bg-blue-200 transition">
+                        <i class="fas fa-laptop text-blue-600 text-2xl group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 group-hover:text-blue-600 transition">Electronics</h3>
+                </a>
+                <a href="Pages/food_and_beverages.html" class="category-icon flex flex-col items-center justify-center text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition cursor-pointer w-full max-w-[200px] group">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mb-3 group-hover:bg-green-200 transition">
+                        <i class="fas fa-utensils text-green-600 text-2xl group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 group-hover:text-green-600 transition">Food</h3>
+                </a>
+                <a href="Pages/clothing.html" class="category-icon flex flex-col items-center justify-center text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition cursor-pointer w-full max-w-[200px] group">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-3 group-hover:bg-purple-200 transition">
+                        <i class="fas fa-tshirt text-purple-600 text-2xl group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 group-hover:text-purple-600 transition">Fashion</h3>
+                </a>
+                <a href="Pages/beauty.html" class="category-icon flex flex-col items-center justify-center text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition cursor-pointer w-full max-w-[200px] group">
+                    <div class="bg-pink-100 w-16 h-16 rounded-full flex items-center justify-center mb-3 group-hover:bg-pink-200 transition">
+                        <i class="fas fa-heart text-pink-600 text-2xl group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 group-hover:text-pink-600 transition">Beauty</h3>
+                </a>
+                <a href="Pages/sports.html" class="category-icon flex flex-col items-center justify-center text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition cursor-pointer w-full max-w-[200px] group">
+                    <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mb-3 group-hover:bg-red-200 transition">
+                        <i class="fas fa-gamepad text-red-600 text-2xl group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 group-hover:text-red-600 transition">Sports</h3>
+                </a>
+            </div>
+        </section>
+        <!-- Featured Products -->
+        <section class="mb-12">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800">Featured Products</h2>
+                <a href="Pages/electronics.html" class="text-blue-600 hover:text-blue-800 font-semibold">View All <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Featured Product 1 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="Images/Camera.jpg" alt="Professional Camera" class="w-full h-48 object-cover">
+                        <div class="absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                            -25%
+                        </div>
+                        <div class="absolute top-3 right-3 bg-white/80 backdrop-blur-sm p-2 rounded-full cursor-pointer hover:bg-white transition">
+                            <i class="fas fa-heart text-gray-600"></i>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">Professional DSLR Camera</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(128 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-gray-800">Rs. 89,999</span>
+                                <span class="text-sm text-gray-500 line-through ml-2">Rs. 119,999</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white py-2 rounded-lg mt-3 hover:bg-blue-700 transition font-medium">
+                            <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Featured Product 2 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="Images/Snacks.jpeg" alt="Premium Snacks" class="w-full h-48 object-cover">
+                        <div class="absolute top-3 left-3 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                            New
+                        </div>
+                        <div class="absolute top-3 right-3 bg-white/80 backdrop-blur-sm p-2 rounded-full cursor-pointer hover:bg-white transition">
+                            <i class="fas fa-heart text-gray-600"></i>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">Gourmet Snack Collection</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(89 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-gray-800">Rs. 1,299</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white py-2 rounded-lg mt-3 hover:bg-blue-700 transition font-medium">
+                            <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Featured Product 3 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="Images/thumb.jpeg" alt="Fashion Item" class="w-full h-48 object-cover">
+                        <div class="absolute top-3 left-3 bg-purple-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                            Trending
+                        </div>
+                        <div class="absolute top-3 right-3 bg-white/80 backdrop-blur-sm p-2 rounded-full cursor-pointer hover:bg-white transition">
+                            <i class="fas fa-heart text-gray-600"></i>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">Designer Fashion Watch</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(256 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-gray-800">Rs. 12,999</span>
+                                <span class="text-sm text-gray-500 line-through ml-2">Rs. 15,999</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white py-2 rounded-lg mt-3 hover:bg-blue-700 transition font-medium">
+                            <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Featured Product 4 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="Images/Camera.jpg" alt="Smartphone" class="w-full h-48 object-cover">
+                        <div class="absolute top-3 left-3 bg-blue-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                            Best Seller
+                        </div>
+                        <div class="absolute top-3 right-3 bg-white/80 backdrop-blur-sm p-2 rounded-full cursor-pointer hover:bg-white transition">
+                            <i class="fas fa-heart text-gray-600"></i>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">Latest Smartphone Pro</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(512 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-gray-800">Rs. 149,999</span>
+                                <span class="text-sm text-gray-500 line-through ml-2">Rs. 169,999</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white py-2 rounded-lg mt-3 hover:bg-blue-700 transition font-medium">
+                            <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Electronics Category -->
+        <section class="mb-12">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">
+                    <i class="fas fa-laptop text-blue-600 mr-2"></i>Electronics
+                </h2>
+                <a href="Pages/electronics.html" class="text-blue-600 hover:text-blue-800 font-semibold">View All <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <!-- Electronics Product 1 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="Images/Camera.jpg" alt="Wireless Headphones" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <h3 class="font-medium text-sm text-gray-800 mb-1">Wireless Bluetooth Headphones</h3>
+                        <div class="flex items-center mb-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-xs ml-1">(45)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-gray-800">Rs. 4,999</span>
+                            <span class="text-xs text-gray-500 line-through">Rs. 6,999</span>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white py-1 rounded text-sm mt-2 hover:bg-blue-700 transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Electronics Product 2 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="Images/thumb.jpeg" alt="Smart Watch" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <h3 class="font-medium text-sm text-gray-800 mb-1">Smart Fitness Watch</h3>
+                        <div class="flex items-center mb-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-xs ml-1">(78)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-gray-800">Rs. 8,999</span>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white py-1 rounded text-sm mt-2 hover:bg-blue-700 transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Electronics Product 3 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="Images/Camera.jpg" alt="Tablet" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <h3 class="font-medium text-sm text-gray-800 mb-1">10-inch Android Tablet</h3>
+                        <div class="flex items-center mb-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-xs ml-1">(92)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-gray-800">Rs. 25,999</span>
+                            <span class="text-xs text-gray-500 line-through">Rs. 29,999</span>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white py-1 rounded text-sm mt-2 hover:bg-blue-700 transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Electronics Product 4 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="Images/Snacks.jpeg" alt="Power Bank" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <h3 class="font-medium text-sm text-gray-800 mb-1">20000mAh Power Bank</h3>
+                        <div class="flex items-center mb-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-xs ml-1">(156)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-gray-800">Rs. 2,499</span>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white py-1 rounded text-sm mt-2 hover:bg-blue-700 transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Show More Card -->
+                <a href="Pages/electronics.html" class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg shadow-md p-4 flex flex-col items-center justify-center hover:shadow-lg transition group">
+                    <div class="bg-blue-600 p-3 rounded-full mb-2 group-hover:scale-110 transition">
+                        <i class="fas fa-arrow-right text-white"></i>
+                    </div>
+                    <span class="text-sm font-semibold text-blue-600">View All Electronics</span>
+                    <span class="text-xs text-gray-500">200+ Products</span>
+                </a>
+            </div>
+        </section>
+        <!-- Food and Beverages Category -->
+        <section class="mb-12">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">
+                    <i class="fas fa-utensils text-green-600 mr-2"></i>Food & Beverages
+                </h2>
+                <a href="Pages/food_and_beverages.html" class="text-green-600 hover:text-green-800 font-semibold">View All <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <!-- Food Product 1 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="Images/Snacks.jpeg" alt="Organic Tea" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <h3 class="font-medium text-sm text-gray-800 mb-1">Premium Organic Tea Collection</h3>
+                        <div class="flex items-center mb-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-xs ml-1">(67)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-gray-800">Rs. 899</span>
+                            <span class="text-xs text-gray-500 line-through">Rs. 1,199</span>
+                        </div>
+                        <button class="w-full bg-green-600 text-white py-1 rounded text-sm mt-2 hover:bg-green-700 transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Food Product 2 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="Images/Camera.jpg" alt="Honey" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <h3 class="font-medium text-sm text-gray-800 mb-1">Pure Himalayan Honey</h3>
+                        <div class="flex items-center mb-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-xs ml-1">(34)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-gray-800">Rs. 1,499</span>
+                        </div>
+                        <button class="w-full bg-green-600 text-white py-1 rounded text-sm mt-2 hover:bg-green-700 transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Food Product 3 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="Images/thumb.jpeg" alt="Spices" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <h3 class="font-medium text-sm text-gray-800 mb-1">Nepali Spice Mix Set</h3>
+                        <div class="flex items-center mb-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-xs ml-1">(89)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-gray-800">Rs. 799</span>
+                        </div>
+                        <button class="w-full bg-green-600 text-white py-1 rounded text-sm mt-2 hover:bg-green-700 transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Food Product 4 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="Images/Snacks.jpeg" alt="Coffee" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <h3 class="font-medium text-sm text-gray-800 mb-1">Artisan Coffee Beans</h3>
+                        <div class="flex items-center mb-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-xs ml-1">(123)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-gray-800">Rs. 2,299</span>
+                            <span class="text-xs text-gray-500 line-through">Rs. 2,799</span>
+                        </div>
+                        <button class="w-full bg-green-600 text-white py-1 rounded text-sm mt-2 hover:bg-green-700 transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Show More Card -->
+                <a href="Pages/food_and_beverages.html" class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg shadow-md p-4 flex flex-col items-center justify-center hover:shadow-lg transition group">
+                    <div class="bg-green-600 p-3 rounded-full mb-2 group-hover:scale-110 transition">
+                        <i class="fas fa-arrow-right text-white"></i>
+                    </div>
+                    <span class="text-sm font-semibold text-green-600">View All Food</span>
+                    <span class="text-xs text-gray-500">150+ Products</span>
+                </a>
+            </div>
+        </section>
+        <!-- Beauty and Personal Care Category -->
+        <section class="mb-12">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">
+                    <i class="fas fa-heart text-pink-600 mr-2"></i>Beauty & Personal Care
+                </h2>
+                <a href="Pages/beauty.html" class="text-pink-600 hover:text-pink-800 font-semibold">View All <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <!-- Beauty Product 1 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="Images/thumb.jpeg" alt="Skincare Set" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <h3 class="font-medium text-sm text-gray-800 mb-1">Anti-Aging Skincare Set</h3>
+                        <div class="flex items-center mb-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-xs ml-1">(234)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-gray-800">Rs. 3,999</span>
+                            <span class="text-xs text-gray-500 line-through">Rs. 5,999</span>
+                        </div>
+                        <button class="w-full bg-pink-600 text-white py-1 rounded text-sm mt-2 hover:bg-pink-700 transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Beauty Product 2 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="Images/Camera.jpg" alt="Perfume" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <h3 class="font-medium text-sm text-gray-800 mb-1">Luxury Perfume Collection</h3>
+                        <div class="flex items-center mb-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-xs ml-1">(156)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-gray-800">Rs. 7,999</span>
+                        </div>
+                        <button class="w-full bg-pink-600 text-white py-1 rounded text-sm mt-2 hover:bg-pink-700 transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Beauty Product 3 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="Images/Snacks.jpeg" alt="Makeup Kit" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <h3 class="font-medium text-sm text-gray-800 mb-1">Professional Makeup Kit</h3>
+                        <div class="flex items-center mb-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-xs ml-1">(89)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-gray-800">Rs. 4,499</span>
+                            <span class="text-xs text-gray-500 line-through">Rs. 5,999</span>
+                        </div>
+                        <button class="w-full bg-pink-600 text-white py-1 rounded text-sm mt-2 hover:bg-pink-700 transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Beauty Product 4 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="Images/thumb.jpeg" alt="Hair Care" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <h3 class="font-medium text-sm text-gray-800 mb-1">Organic Hair Care Set</h3>
+                        <div class="flex items-center mb-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-xs ml-1">(67)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-gray-800">Rs. 2,799</span>
+                        </div>
+                        <button class="w-full bg-pink-600 text-white py-1 rounded text-sm mt-2 hover:bg-pink-700 transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Show More Card -->
+                <a href="Pages/beauty.html" class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-lg shadow-md p-4 flex flex-col items-center justify-center hover:shadow-lg transition group">
+                    <div class="bg-pink-600 p-3 rounded-full mb-2 group-hover:scale-110 transition">
+                        <i class="fas fa-arrow-right text-white"></i>
+                    </div>
+                    <span class="text-sm font-semibold text-pink-600">View All Beauty</span>
+                    <span class="text-xs text-gray-500">120+ Products</span>
+                </a>
+            </div>
+        </section>
+        <!-- Fashion & Clothing Category -->
+        <section class="mb-12">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">
+                    <i class="fas fa-tshirt text-purple-600 mr-2"></i>Fashion & Clothing
+                </h2>
+                <a href="Pages/clothing.html" class="text-purple-600 hover:text-purple-800 font-semibold">View All <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <!-- Fashion Product 1 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="Images/thumb.jpeg" alt="Designer T-Shirt" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <h3 class="font-medium text-sm text-gray-800 mb-1">Premium Cotton T-Shirt</h3>
+                        <div class="flex items-center mb-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-xs ml-1">(145)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-gray-800">Rs. 1,299</span>
+                            <span class="text-xs text-gray-500 line-through">Rs. 1,799</span>
+                        </div>
+                        <button class="w-full bg-purple-600 text-white py-1 rounded text-sm mt-2 hover:bg-purple-700 transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fashion Product 2 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="Images/Camera.jpg" alt="Jeans" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <h3 class="font-medium text-sm text-gray-800 mb-1">Slim Fit Denim Jeans</h3>
+                        <div class="flex items-center mb-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-xs ml-1">(203)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-gray-800">Rs. 3,499</span>
+                        </div>
+                        <button class="w-full bg-purple-600 text-white py-1 rounded text-sm mt-2 hover:bg-purple-700 transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fashion Product 3 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="Images/Snacks.jpeg" alt="Dress" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <h3 class="font-medium text-sm text-gray-800 mb-1">Elegant Summer Dress</h3>
+                        <div class="flex items-center mb-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-xs ml-1">(78)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-gray-800">Rs. 2,999</span>
+                            <span class="text-xs text-gray-500 line-through">Rs. 3,999</span>
+                        </div>
+                        <button class="w-full bg-purple-600 text-white py-1 rounded text-sm mt-2 hover:bg-purple-700 transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fashion Product 4 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="Images/thumb.jpeg" alt="Sneakers" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <h3 class="font-medium text-sm text-gray-800 mb-1">Sports Running Shoes</h3>
+                        <div class="flex items-center mb-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-xs ml-1">(312)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-gray-800">Rs. 5,999</span>
+                            <span class="text-xs text-gray-500 line-through">Rs. 7,999</span>
+                        </div>
+                        <button class="w-full bg-purple-600 text-white py-1 rounded text-sm mt-2 hover:bg-purple-700 transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Show More Card -->
+                <a href="Pages/clothing.html" class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg shadow-md p-4 flex flex-col items-center justify-center hover:shadow-lg transition group">
+                    <div class="bg-purple-600 p-3 rounded-full mb-2 group-hover:scale-110 transition">
+                        <i class="fas fa-arrow-right text-white"></i>
+                    </div>
+                    <span class="text-sm font-semibold text-purple-600">View All Fashion</span>
+                    <span class="text-xs text-gray-500">300+ Products</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Special Offers Section -->
+        <section class="mb-12">
+            <div class="bg-gradient-to-r from-orange-500 to-red-500 rounded-2xl p-8 text-white text-center">
+                <h2 class="text-3xl font-bold mb-4">🔥 Limited Time Offers</h2>
+                <p class="text-xl mb-6">Don't miss out on these amazing deals!</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                        <h3 class="text-lg font-semibold mb-2">Free Shipping</h3>
+                        <p class="text-sm">On orders over Rs. 2,000</p>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                        <h3 class="text-lg font-semibold mb-2">30% Off</h3>
+                        <p class="text-sm">On selected electronics</p>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                        <h3 class="text-lg font-semibold mb-2">Buy 2 Get 1</h3>
+                        <p class="text-sm">On fashion accessories</p>
+                    </div>
+                </div>
+                <button class="bg-white text-orange-600 px-8 py-3 rounded-lg font-semibold mt-6 hover:bg-gray-100 transition">
+                    Shop Now
+                </button>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="mb-12">
+            <div class="bg-gray-50 rounded-2xl p-8 text-center">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Stay Updated</h2>
+                <p class="text-gray-600 mb-6">Subscribe to our newsletter for exclusive deals and new arrivals</p>
+                <div class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
+                    <input type="email" placeholder="Enter your email"
+                           class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition font-medium">
+                        Subscribe
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    </main>
+
+    <!-- Business Boost Section (for logged-in users only) -->
+    <section id="business-boost-section" class="hero-gradient text-white py-16" style="display: none;">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center mb-6">
+                <i class="fas fa-rocket text-5xl md:text-6xl mr-4 text-yellow-300"></i>
+                <h2 class="text-4xl md:text-6xl font-bold">Boost Your Business</h2>
+            </div>
+            <p class="text-xl md:text-2xl mb-4 opacity-90">with NepalCart</p>
+            <p class="text-lg md:text-xl mb-8 opacity-80 max-w-3xl mx-auto">
+                Join thousands of successful sellers on Nepal's leading e-commerce platform.
+                Reach millions of customers, grow your sales, and expand your business nationwide.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center mb-12">
+                <button class="bg-yellow-400 text-gray-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition inline-flex items-center">
+                    <i class="fas fa-store mr-2"></i>
+                    Start Selling
+                </button>
+                <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition inline-flex items-center">
+                    <i class="fas fa-chart-line mr-2"></i>
+                    View Analytics
+                </button>
+                <button class="border-2 border-yellow-300 text-yellow-300 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 hover:text-gray-900 transition inline-flex items-center">
+                    <i class="fas fa-handshake mr-2"></i>
+                    Partner Program
+                </button>
+            </div>
+
+            <!-- Business Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-6">
+                    <div class="text-3xl font-bold text-yellow-300 mb-2">50K+</div>
+                    <div class="text-sm opacity-80">Active Sellers</div>
+                </div>
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-6">
+                    <div class="text-3xl font-bold text-yellow-300 mb-2">2M+</div>
+                    <div class="text-sm opacity-80">Monthly Customers</div>
+                </div>
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-6">
+                    <div class="text-3xl font-bold text-yellow-300 mb-2">95%</div>
+                    <div class="text-sm opacity-80">Seller Satisfaction</div>
+                </div>
+            </div>
+
+            <!-- Success Stories -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold mb-8">Success Stories</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                    <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="https://via.placeholder.com/50" alt="Seller" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <h4 class="font-semibold">Rajesh Sharma</h4>
+                                <p class="text-sm opacity-80">Electronics Store</p>
+                            </div>
+                        </div>
+                        <p class="text-sm opacity-90">"NepalCart helped me increase my sales by 300% in just 6 months!"</p>
+                    </div>
+                    <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="https://via.placeholder.com/50" alt="Seller" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <h4 class="font-semibold">Sita Poudel</h4>
+                                <p class="text-sm opacity-80">Fashion Boutique</p>
+                            </div>
+                        </div>
+                        <p class="text-sm opacity-90">"The platform is so easy to use, and customer support is amazing!"</p>
+                    </div>
+                    <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="https://via.placeholder.com/50" alt="Seller" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <h4 class="font-semibold">Mohan Thapa</h4>
+                                <p class="text-sm opacity-80">Home & Garden</p>
+                            </div>
+                        </div>
+                        <p class="text-sm opacity-90">"From local to national - NepalCart made my business dreams come true!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact-us" class="bg-gray-50 py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Get in Touch</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- Contact Form -->
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-6">Send us a Message</h3>
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                <input type="text" id="firstName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="John">
+                            </div>
+                            <div>
+                                <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                <input type="text" id="lastName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Doe">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="+977-98XXXXXXXX">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                            <select id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option>General Inquiry</option>
+                                <option>Order Support</option>
+                                <option>Product Question</option>
+                                <option>Technical Support</option>
+                                <option>Partnership</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Tell us how we can help you..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition font-medium">
+                            <i class="fas fa-paper-plane mr-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="space-y-8">
+                    <div class="bg-white rounded-2xl shadow-lg p-8">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-6">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-map-marker-alt text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Address</h4>
+                                    <p class="text-gray-600">Kathmandu, Nepal</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="bg-green-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-phone text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Phone</h4>
+                                    <p class="text-gray-600">+977-1-4567890</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="bg-purple-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-envelope text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Email</h4>
+                                    <p class="text-gray-600">info@nepalcart.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="bg-orange-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-clock text-orange-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Business Hours</h4>
+                                    <p class="text-gray-600">Mon - Fri: 9:00 AM - 6:00 PM</p>
+                                    <p class="text-gray-600">Sat - Sun: 10:00 AM - 4:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-lg p-8">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-6">Follow Us</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-blue-600 text-white p-3 rounded-full hover:bg-blue-700 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-pink-600 text-white p-3 rounded-full hover:bg-pink-700 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="bg-blue-400 text-white p-3 rounded-full hover:bg-blue-500 transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="bg-red-600 text-white p-3 rounded-full hover:bg-red-700 transition">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <!-- Logo in Footer -->
+                        <div class="bg-gradient-to-br from-blue-600 via-purple-600 to-red-500 p-3 rounded-xl shadow-lg">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-shopping-bag text-white text-xl"></i>
+                                <div class="text-white font-bold text-sm">NC</div>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="font-bold text-xl bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">NepalCart</span>
+                            <p class="text-xs text-gray-400 font-medium">Your Shopping Paradise</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4">Your premier online shopping destination in Nepal. Discover amazing products at unbeatable prices with fast, reliable delivery.</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="Components/about.html" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="#contact-us" class="text-gray-400 hover:text-white transition">Contact Us</a></li>
+                        <li><a href="Components/privacy.html" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="Components/terms.html" class="text-gray-400 hover:text-white transition">Terms of Service</a></li>
+                        <li><a href="Components/shipping.html" class="text-gray-400 hover:text-white transition">Shipping Info</a></li>
+                        <li><a href="Components/returns.html" class="text-gray-400 hover:text-white transition">Return Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Categories</h3>
+                    <ul class="space-y-2">
+                        <li><a href="Pages/electronics.html" class="text-gray-400 hover:text-white transition">Electronics</a></li>
+                        <li><a href="Pages/clothing.html" class="text-gray-400 hover:text-white transition">Fashion & Clothing</a></li>
+                        <li><a href="Pages/food_and_beverages.html" class="text-gray-400 hover:text-white transition">Food & Beverages</a></li>
+                        <li><a href="Pages/beauty.html" class="text-gray-400 hover:text-white transition">Beauty & Personal Care</a></li>
+                        <li><a href="Pages/sports.html" class="text-gray-400 hover:text-white transition">Sports & Outdoors</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Customer Service</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-phone mr-2"></i>
+                            +977-1-4567890
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-envelope mr-2"></i>
+                            info@nepalcart.com
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-clock mr-2"></i>
+                            24/7 Support
+                        </li>
+                    </ul>
+                    <div class="mt-4">
+                        <h4 class="font-medium mb-2">Payment Methods</h4>
+                        <div class="flex space-x-3">
+                            <div class="bg-green-600 text-white px-3 py-2 rounded-lg text-sm font-semibold">
+                                eSewa
+                            </div>
+                            <div class="bg-purple-600 text-white px-3 py-2 rounded-lg text-sm font-semibold">
+                                Khalti
+                            </div>
+                            <div class="bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-semibold">
+                                <i class="fas fa-university mr-1"></i>Bank
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 NepalCart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Enhanced Carousel functionality
+        const slidesContainer = document.getElementById('carousel-slides');
+        const prevButton = document.getElementById('carousel-prev');
+        const nextButton = document.getElementById('carousel-next');
+        const dotsContainer = document.getElementById('carousel-dots');
+        const slides = slidesContainer.children;
+        const totalSlides = slides.length;
+        let currentIndex = 0;
+        let autoSlideInterval;
+
+        function updateCarousel() {
+            slidesContainer.style.transform = `translateX(-${currentIndex * 20}%)`;
+            updateDots();
+        }
+
+        function createDots() {
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = `w-3 h-3 rounded-full cursor-pointer transition-all duration-300 ${i === currentIndex ? 'bg-white scale-125' : 'bg-white/50 hover:bg-white/75'}`;
+                dot.addEventListener('click', () => {
+                    currentIndex = i;
+                    updateCarousel();
+                    resetAutoSlide();
+                });
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateDots() {
+            const dots = dotsContainer.children;
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].className = `w-3 h-3 rounded-full cursor-pointer transition-all duration-300 ${i === currentIndex ? 'bg-white scale-125' : 'bg-white/50 hover:bg-white/75'}`;
+            }
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(nextSlide, 4000);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            startAutoSlide();
+        }
+
+        prevButton.addEventListener('click', () => {
+            prevSlide();
+            resetAutoSlide();
+        });
+
+        nextButton.addEventListener('click', () => {
+            nextSlide();
+            resetAutoSlide();
+        });
+
+        // Pause auto-slide on hover
+        slidesContainer.addEventListener('mouseenter', () => {
+            clearInterval(autoSlideInterval);
+        });
+
+        slidesContainer.addEventListener('mouseleave', () => {
+            startAutoSlide();
+        });
+
+        // Initialize carousel
+        createDots();
+        updateCarousel();
+        startAutoSlide();
+
+        // Mobile navigation functionality
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const navClose = document.getElementById('nav-close');
+
+        if (navToggle && navMenu && navClose) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.remove('hidden');
+                navMenu.classList.remove('translate-x-full');
+                navMenu.classList.add('translate-x-0');
+            });
+
+            navClose.addEventListener('click', () => {
+                navMenu.classList.add('translate-x-full');
+                navMenu.classList.remove('translate-x-0');
+            });
+        }
+
+        // Add to cart functionality
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('Add to Cart')) {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+
+                    // Add visual feedback
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check mr-2"></i>Added!';
+                    this.classList.add('bg-green-600');
+                    this.classList.remove('bg-blue-600', 'bg-pink-600', 'bg-purple-600');
+
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.classList.remove('bg-green-600');
+                        this.classList.add('bg-blue-600');
+                    }, 2000);
+
+                    // You can add actual cart functionality here
+                    console.log('Product added to cart');
+                });
+            }
+        });
+    </script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vuex@3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue-router@3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue-i18n@8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue-axios@3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vuex-persistedstate@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue-clipboard2@0.3.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue-multiselect@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue-sweetalert2@1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue-toasted@1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue-notification@1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue-carousel@0.18.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue-virtual-scroller@1.0.4"></script>
+    <script src="main.js"></script>
+
+    <!-- Authentication JavaScript -->
+    <script>
+        // Authentication management
+        class AuthManager {
+            constructor() {
+                // Use preloaded session data if available
+                if (window.sessionData) {
+                    if (window.sessionData.logged_in) {
+                        this.showUserProfile(window.sessionData);
+                    } else {
+                        this.showGuestButtons();
+                    }
+                } else {
+                    this.checkAuthStatus();
+                }
+                this.initializeEventListeners();
+            }
+
+            async checkAuthStatus() {
+                try {
+                    // Add cache-busting parameter to ensure fresh data
+                    const response = await fetch(`Components/Auth/session_check.php?t=${Date.now()}`, {
+                        method: 'GET',
+                        cache: 'no-cache',
+                        headers: {
+                            'Cache-Control': 'no-cache',
+                            'Pragma': 'no-cache'
+                        }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    console.log('Auth status:', data); // Debug log
+
+                    if (data.logged_in) {
+                        this.showUserProfile(data);
+                    } else {
+                        this.showGuestButtons();
+                    }
+                } catch (error) {
+                    console.error('Error checking auth status:', error);
+                    this.showGuestButtons();
+                }
+            }
+
+            showUserProfile(userData) {
+                // Hide guest buttons
+                document.getElementById('guest-buttons').style.display = 'none';
+
+                // Show user profile
+                const userProfile = document.getElementById('user-profile');
+                userProfile.style.display = 'block';
+
+                // Update user information
+                document.getElementById('user-name-display').textContent = userData.user_name;
+                document.getElementById('dropdown-user-name').textContent = userData.user_name;
+                document.getElementById('dropdown-user-email').textContent = userData.user_email;
+
+                // Hide welcome hero and show business section
+                this.toggleHeroSections(false);
+                this.showBusinessSection(true);
+
+                // Check for unread messages
+                this.checkUnreadMessages(userData.user_id);
+                
+                // Check if user has admin approval for dashboard access
+                this.checkUserApprovalStatus(userData.user_id);
+            }
+
+            showGuestButtons() {
+                // Show guest buttons
+                document.getElementById('guest-buttons').style.display = 'flex';
+
+                // Hide user profile
+                document.getElementById('user-profile').style.display = 'none';
+
+                // Show welcome hero and hide business section
+                this.toggleHeroSections(true);
+                this.showBusinessSection(false);
+            }
+
+            toggleHeroSections(showWelcome) {
+                const welcomeHero = document.getElementById('welcome-hero-section');
+
+                if (showWelcome) {
+                    // Show welcome hero with fade-in effect
+                    welcomeHero.style.display = 'block';
+                    welcomeHero.style.opacity = '0';
+                    welcomeHero.style.transform = 'translateY(20px)';
+
+                    setTimeout(() => {
+                        welcomeHero.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                        welcomeHero.style.opacity = '1';
+                        welcomeHero.style.transform = 'translateY(0)';
+                    }, 100);
+                } else {
+                    // Hide welcome hero with fade-out effect
+                    welcomeHero.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                    welcomeHero.style.opacity = '0';
+                    welcomeHero.style.transform = 'translateY(-20px)';
+
+                    setTimeout(() => {
+                        welcomeHero.style.display = 'none';
+                    }, 300);
+                }
+            }
+
+            showBusinessSection(show) {
+                const businessSection = document.getElementById('business-boost-section');
+
+                if (show) {
+                    // Show business section with fade-in effect
+                    businessSection.style.display = 'block';
+                    businessSection.style.opacity = '0';
+                    businessSection.style.transform = 'translateY(20px)';
+
+                    setTimeout(() => {
+                        businessSection.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                        businessSection.style.opacity = '1';
+                        businessSection.style.transform = 'translateY(0)';
+                    }, 100);
+                } else {
+                    // Hide business section with fade-out effect
+                    businessSection.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                    businessSection.style.opacity = '0';
+                    businessSection.style.transform = 'translateY(-20px)';
+
+                    setTimeout(() => {
+                        businessSection.style.display = 'none';
+                    }, 300);
+                }
+            }
+
+            initializeEventListeners() {
+                // Profile dropdown toggle
+                const profileButton = document.getElementById('profile-button');
+                const profileDropdown = document.getElementById('profile-dropdown');
+
+                if (profileButton && profileDropdown) {
+                    profileButton.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const isVisible = profileDropdown.style.display === 'block';
+                        profileDropdown.style.display = isVisible ? 'none' : 'block';
+                    });
+
+                    // Close dropdown when clicking outside
+                    document.addEventListener('click', (e) => {
+                        if (!profileButton.contains(e.target) && !profileDropdown.contains(e.target)) {
+                            profileDropdown.style.display = 'none';
+                        }
+                    });
+                }
+
+                // Logout button
+                const logoutButton = document.getElementById('logout-button');
+                if (logoutButton) {
+                    logoutButton.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        this.handleLogout();
+                    });
+                }
+
+                // Profile and Messages links
+                const profileLink = document.getElementById('profile-link');
+                const messagesLink = document.getElementById('messages-link');
+
+                if (profileLink) {
+                    profileLink.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        alert('Profile page coming soon!');
+                    });
+                }
+
+                if (messagesLink) {
+                    messagesLink.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        window.location.href = 'Components/messages.html';
+                    });
+                }
+
+                // Business hero button event listeners
+                this.initializeBusinessButtons();
+
+                // Hero section button event listeners
+                this.initializeHeroButtons();
+
+                // Initialize page navigation
+                this.initializePageNavigation();
+            }
+
+            initializeBusinessButtons() {
+                // Add event listeners for business section buttons
+                setTimeout(() => {
+                    // Start Selling button
+                    const startSellingBtn = document.querySelector('#business-boost-section button:nth-child(1)');
+                    if (startSellingBtn) {
+                        startSellingBtn.addEventListener('click', () => {
+                            // Check if user is logged in
+                            if (window.sessionData && window.sessionData.logged_in) {
+                                // Redirect to seller registration page
+                                window.location.href = 'Components/Seller/seller_registration.html';
+                            } else {
+                                // Show login prompt
+                                alert('Please log in to register as a seller.');
+                                window.location.href = 'Components/Login_Signup/login_signup.html?mode=signin';
+                            }
+                        });
+                    }
+
+                    // View Analytics button
+                    const analyticsBtn = document.querySelector('#business-boost-section button:nth-child(2)');
+                    if (analyticsBtn) {
+                        analyticsBtn.addEventListener('click', () => {
+                            this.showBusinessModal('analytics');
+                        });
+                    }
+
+                    // Partner Program button
+                    const partnerBtn = document.querySelector('#business-boost-section button:nth-child(3)');
+                    if (partnerBtn) {
+                        partnerBtn.addEventListener('click', () => {
+                            this.showBusinessModal('partner');
+                        });
+                    }
+                }, 500);
+            }
+
+            showBusinessModal(type) {
+                const messages = {
+                    seller: '🚀 Ready to start selling on NepalCart?\n\nOur seller onboarding process includes:\n• Easy product listing tools\n• Secure payment processing\n• Marketing support\n• 24/7 customer service\n\nContact us to get started!',
+                    analytics: '📊 Business Analytics Dashboard\n\nTrack your performance with:\n• Sales reports\n• Customer insights\n• Revenue analytics\n• Market trends\n\nFeature coming soon!',
+                    partner: '🤝 NepalCart Partner Program\n\nJoin our exclusive partner network:\n• Higher commission rates\n• Priority support\n• Marketing co-op opportunities\n• Early access to new features\n\nApply now to become a partner!'
+                };
+
+                alert(messages[type] || 'Feature coming soon!');
+            }
+
+            initializeHeroButtons() {
+                // Shop Now button
+                const shopNowBtn = document.getElementById('hero-shop-now');
+                if (shopNowBtn) {
+                    shopNowBtn.addEventListener('click', () => {
+                        // Scroll to featured products section
+                        const featuredSection = document.querySelector('.container.mx-auto.px-4 h2');
+                        if (featuredSection) {
+                            featuredSection.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    });
+                }
+
+                // Learn More button
+                const learnMoreBtn = document.getElementById('hero-learn-more');
+                if (learnMoreBtn) {
+                    learnMoreBtn.addEventListener('click', () => {
+                        // Navigate to about page
+                        window.location.href = 'Components/about.html';
+                    });
+                }
+            }
+
+            initializePageNavigation() {
+                // Add smooth scrolling for anchor links
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+                });
+
+                // Add loading states for external page links
+                document.querySelectorAll('a[href$=".html"]').forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        // Add loading indicator
+                        const originalText = this.innerHTML;
+                        this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Loading...';
+                        this.style.pointerEvents = 'none';
+
+                        // Restore after a short delay if navigation fails
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                            this.style.pointerEvents = 'auto';
+                        }, 3000);
+                    });
+                });
+
+                // Handle product card clicks
+                document.querySelectorAll('.product-card').forEach(card => {
+                    card.addEventListener('click', function() {
+                        // Navigate to product detail page
+                        window.location.href = 'Components/product_detail.html';
+                    });
+                });
+            }
+
+            async handleLogout() {
+                // Show confirmation dialog
+                const confirmed = confirm('Are you sure you want to logout?');
+                if (!confirmed) {
+                    return;
+                }
+
+                try {
+                    const response = await fetch('Components/Auth/logout.php', {
+                        method: 'POST'
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        // Show success message
+                        alert('✅ ' + data.message);
+
+                        // Update UI to show guest buttons
+                        this.showGuestButtons();
+
+                        // Close dropdown
+                        document.getElementById('profile-dropdown').style.display = 'none';
+
+                        // Optionally reload the page to clear any cached data
+                        setTimeout(() => {
+                            window.location.reload();
+                        }, 1000);
+                    } else {
+                        alert('❌ Error logging out. Please try again.');
+                    }
+                } catch (error) {
+                    console.error('Logout error:', error);
+                    alert('❌ Error logging out. Please try again.');
+                }
+            }
+
+            // Check for unread messages
+            async checkUnreadMessages(userId) {
+                try {
+                    const response = await fetch(`Components/Admin/message_api.php?action=unread_count&recipient_id=${userId}&recipient_type=user`);
+                    const data = await response.json();
+                    
+                    if (data.success && data.count > 0) {
+                        const messageCount = document.getElementById('message-count');
+                        messageCount.textContent = data.count;
+                        messageCount.classList.remove('hidden');
+                    }
+                } catch (error) {
+                    console.error('Error checking unread messages:', error);
+                }
+            }
+
+            async checkUserApprovalStatus(userId) {
+                try {
+                    // Check if user has seller approval
+                    const response = await fetch(`Components/Seller/get_seller_data.php?user_id=${userId}`);
+                    const data = await response.json();
+                    
+                    if (data.success && data.seller && data.seller.seller_status === 'active') {
+                        // Show dashboard link for approved sellers
+                        const dashboardLink = document.getElementById('dashboard-link');
+                        dashboardLink.classList.remove('hidden');
+                        dashboardLink.href = 'Components/Seller/seller_dashboard.php';
+                    } else {
+                        // Hide dashboard link for non-approved users
+                        const dashboardLink = document.getElementById('dashboard-link');
+                        dashboardLink.classList.add('hidden');
+                    }
+                } catch (error) {
+                    console.error('Error checking user approval status:', error);
+                    // Hide dashboard link on error
+                    const dashboardLink = document.getElementById('dashboard-link');
+                    dashboardLink.classList.add('hidden');
+                }
+            }
+        }
+
+        // Preload session check for faster UI updates
+        async function preloadSessionCheck() {
+            try {
+                // Check if we're coming from a login success first
+                const urlParams = new URLSearchParams(window.location.search);
+                const loginSuccess = urlParams.get('login_success');
+
+                if (loginSuccess) {
+                    // For login success, assume logged in and update UI immediately
+                    window.sessionData = { logged_in: true };
+
+                    // Apply immediate UI changes
+                    const welcomeHero = document.getElementById('welcome-hero-section');
+                    const businessSection = document.getElementById('business-boost-section');
+
+                    if (welcomeHero) {
+                        welcomeHero.style.display = 'none';
+                    }
+                    if (businessSection) {
+                        businessSection.style.display = 'block';
+                        businessSection.style.opacity = '1';
+                    }
+                    return; // Skip the fetch for now, let the auth manager handle it
+                }
+
+                const response = await fetch(`Components/Auth/session_check.php?t=${Date.now()}`, {
+                    method: 'GET',
+                    cache: 'no-cache'
+                });
+                const data = await response.json();
+
+                // Store session data for immediate use
+                window.sessionData = data;
+
+                // Apply initial UI state immediately
+                if (data.logged_in) {
+                    // Hide welcome hero immediately
+                    const welcomeHero = document.getElementById('welcome-hero-section');
+                    if (welcomeHero) {
+                        welcomeHero.style.display = 'none';
+                    }
+
+                    // Show business section immediately
+                    const businessSection = document.getElementById('business-boost-section');
+                    if (businessSection) {
+                        businessSection.style.display = 'block';
+                        businessSection.style.opacity = '1';
+                    }
+                }
+            } catch (error) {
+                console.log('Preload session check failed:', error);
+            }
+        }
+
+        // Start preload immediately
+        preloadSessionCheck();
+
+        // Initialize authentication manager immediately and on page load
+        function initializeAuth() {
+            if (!window.authManager) {
+                window.authManager = new AuthManager();
+            }
+        }
+
+        // Initialize auth manager immediately
+        initializeAuth();
+
+        // Initialize again when DOM is ready if needed
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeAuth);
+        }
+
+        // Check for success messages from login
+        const urlParams = new URLSearchParams(window.location.search);
+        const loginSuccess = urlParams.get('login_success');
+        const userName = urlParams.get('user');
+
+        if (loginSuccess) {
+            // Immediately update UI for logged-in state
+            const welcomeHero = document.getElementById('welcome-hero-section');
+            const businessSection = document.getElementById('business-boost-section');
+
+            if (welcomeHero) {
+                welcomeHero.style.display = 'none';
+            }
+            if (businessSection) {
+                businessSection.style.display = 'block';
+                businessSection.style.opacity = '1';
+            }
+
+            // Force immediate session check and UI update
+            setTimeout(() => {
+                if (window.authManager) {
+                    window.authManager.checkAuthStatus();
+                }
+                showWelcomeToast();
+            }, 50);
+
+            // Clean up URL
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+
+        // Welcome toast notification
+        function showWelcomeToast() {
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-4 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+            toast.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle mr-3 text-xl"></i>
+                    <div>
+                        <div class="font-semibold">Welcome back!</div>
+                        <div class="text-sm opacity-90">You have been successfully logged in.</div>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(toast);
+
+            // Trigger slide-in animation
+            setTimeout(() => {
+                toast.classList.remove('translate-x-full');
+            }, 100);
+
+            // Auto remove after 4 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

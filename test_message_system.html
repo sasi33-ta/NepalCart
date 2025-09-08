@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message System Test - NepalCart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .test-result {
+            transition: all 0.3s ease;
+        }
+        .test-pass {
+            background-color: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+        .test-fail {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+        .test-pending {
+            background-color: #fef3c7;
+            border-color: #f59e0b;
+            color: #92400e;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-800 mb-8">
+            <i class="fas fa-vial mr-3 text-blue-600"></i>
+            NepalCart Message System Test Suite
+        </h1>
+
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Test Instructions</h2>
+            <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                <li>Open the main index.html file in your browser</li>
+                <li>Log in with a valid user account</li>
+                <li>Click on the "Messages" option in the user dropdown menu</li>
+                <li>Observe the message system behavior and functionality</li>
+                <li>Use this test page to validate each feature manually</li>
+            </ol>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Core Functionality Tests -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-lg font-semibold mb-4 text-blue-600">
+                    <i class="fas fa-cogs mr-2"></i>Core Functionality
+                </h3>
+                <div class="space-y-3">
+                    <div class="test-result test-pending border-l-4 p-3 rounded">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Message Tab Opening</span>
+                            <button onclick="toggleTest(this)" class="text-sm px-3 py-1 rounded bg-gray-200 hover:bg-gray-300">
+                                Test
+                            </button>
+                        </div>
+                        <p class="text-sm mt-1">Messages section opens when clicking dropdown link</p>
+                    </div>
+                    
+                    <div class="test-result test-pending border-l-4 p-3 rounded">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Message Loading</span>
+                            <button onclick="toggleTest(this)" class="text-sm px-3 py-1 rounded bg-gray-200 hover:bg-gray-300">
+                                Test
+                            </button>
+                        </div>
+                        <p class="text-sm mt-1">Messages load dynamically with proper formatting</p>
+                    </div>
+                    
+                    <div class="test-result test-pending border-l-4 p-3 rounded">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Mark as Read</span>
+                            <button onclick="toggleTest(this)" class="text-sm px-3 py-1 rounded bg-gray-200 hover:bg-gray-300">
+                                Test
+                            </button>
+                        </div>
+                        <p class="text-sm mt-1">Messages can be marked as read with visual feedback</p>
+                    </div>
+                    
+                    <div class="test-result test-pending border-l-4 p-3 rounded">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Message Expansion</span>
+                            <button onclick="toggleTest(this)" class="text-sm px-3 py-1 rounded bg-gray-200 hover:bg-gray-300">
+                                Test
+                            </button>
+                        </div>
+                        <p class="text-sm mt-1">Long messages can be expanded and collapsed</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Features Tests -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-lg font-semibold mb-4 text-green-600">
+                    <i class="fas fa-palette mr-2"></i>Visual Features
+                </h3>
+                <div class="space-y-3">
+                    <div class="test-result test-pending border-l-4 p-3 rounded">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Message Type Badges</span>
+                            <button onclick="toggleTest(this)" class="text-sm px-3 py-1 rounded bg-gray-200 hover:bg-gray-300">
+                                Test
+                            </button>
+                        </div>
+                        <p class="text-sm mt-1">Different message types show appropriate colored badges</p>
+                    </div>
+                    
+                    <div class="test-result test-pending border-l-4 p-3 rounded">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Priority Indicators</span>
+                            <button onclick="toggleTest(this)" class="text-sm px-3 py-1 rounded bg-gray-200 hover:bg-gray-300">
+                                Test
+                            </button>
+                        </div>
+                        <p class="text-sm mt-1">High priority messages show appropriate indicators</p>
+                    </div>
+                    
+                    <div class="test-result test-pending border-l-4 p-3 rounded">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Unread Indicators</span>
+                            <button onclick="toggleTest(this)" class="text-sm px-3 py-1 rounded bg-gray-200 hover:bg-gray-300">
+                                Test
+                            </button>
+                        </div>
+                        <p class="text-sm mt-1">Unread messages have visual distinction</p>
+                    </div>
+                    
+                    <div class="test-result test-pending border-l-4 p-3 rounded">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Toast Notifications</span>
+                            <button onclick="toggleTest(this)" class="text-sm px-3 py-1 rounded bg-gray-200 hover:bg-gray-300">
+                                Test
+                            </button>
+                        </div>
+                        <p class="text-sm mt-1">Actions trigger appropriate toast notifications</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-time Features Tests -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-lg font-semibold mb-4 text-purple-600">
+                    <i class="fas fa-sync-alt mr-2"></i>Real-time Features
+                </h3>
+                <div class="space-y-3">
+                    <div class="test-result test-pending border-l-4 p-3 rounded">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Auto Refresh</span>
+                            <button onclick="toggleTest(this)" class="text-sm px-3 py-1 rounded bg-gray-200 hover:bg-gray-300">
+                                Test
+                            </button>
+                        </div>
+                        <p class="text-sm mt-1">Messages refresh automatically in background</p>
+                    </div>
+                    
+                    <div class="test-result test-pending border-l-4 p-3 rounded">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">New Message Alerts</span>
+                            <button onclick="toggleTest(this)" class="text-sm px-3 py-1 rounded bg-gray-200 hover:bg-gray-300">
+                                Test
+                            </button>
+                        </div>
+                        <p class="text-sm mt-1">New messages trigger notification alerts</p>
+                    </div>
+                    
+                    <div class="test-result test-pending border-l-4 p-3 rounded">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Message Count Updates</span>
+                            <button onclick="toggleTest(this)" class="text-sm px-3 py-1 rounded bg-gray-200 hover:bg-gray-300">
+                                Test
+                            </button>
+                        </div>
+                        <p class="text-sm mt-1">Header message count updates in real-time</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Tests -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-lg font-semibold mb-4 text-orange-600">
+                    <i class="fas fa-tachometer-alt mr-2"></i>Performance
+                </h3>
+                <div class="space-y-3">
+                    <div class="test-result test-pending border-l-4 p-3 rounded">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Fast Loading</span>
+                            <button onclick="toggleTest(this)" class="text-sm px-3 py-1 rounded bg-gray-200 hover:bg-gray-300">
+                                Test
+                            </button>
+                        </div>
+                        <p class="text-sm mt-1">Messages load quickly with caching</p>
+                    </div>
+                    
+                    <div class="test-result test-pending border-l-4 p-3 rounded">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Smooth Animations</span>
+                            <button onclick="toggleTest(this)" class="text-sm px-3 py-1 rounded bg-gray-200 hover:bg-gray-300">
+                                Test
+                            </button>
+                        </div>
+                        <p class="text-sm mt-1">All animations are smooth and responsive</p>
+                    </div>
+                    
+                    <div class="test-result test-pending border-l-4 p-3 rounded">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Error Handling</span>
+                            <button onclick="toggleTest(this)" class="text-sm px-3 py-1 rounded bg-gray-200 hover:bg-gray-300">
+                                Test
+                            </button>
+                        </div>
+                        <p class="text-sm mt-1">Graceful error handling with user feedback</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-6">
+            <h3 class="text-lg font-semibold text-blue-800 mb-3">
+                <i class="fas fa-info-circle mr-2"></i>Testing Notes
+            </h3>
+            <ul class="list-disc list-inside space-y-1 text-blue-700">
+                <li>Click the "Test" button next to each feature after manually testing it</li>
+                <li>Green indicates the feature works as expected</li>
+                <li>Red indicates the feature needs attention</li>
+                <li>Yellow indicates the test is pending</li>
+                <li>Test with different user roles (user and seller) if applicable</li>
+                <li>Test on different screen sizes and browsers</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function toggleTest(button) {
+            const testDiv = button.closest('.test-result');
+            const currentState = testDiv.classList.contains('test-pass') ? 'pass' :
+                               testDiv.classList.contains('test-fail') ? 'fail' : 'pending';
+            
+            // Remove all test state classes
+            testDiv.classList.remove('test-pass', 'test-fail', 'test-pending');
+            
+            // Cycle through states: pending -> pass -> fail -> pending
+            if (currentState === 'pending') {
+                testDiv.classList.add('test-pass');
+                button.textContent = 'Pass';
+                button.className = 'text-sm px-3 py-1 rounded bg-green-200 hover:bg-green-300 text-green-800';
+            } else if (currentState === 'pass') {
+                testDiv.classList.add('test-fail');
+                button.textContent = 'Fail';
+                button.className = 'text-sm px-3 py-1 rounded bg-red-200 hover:bg-red-300 text-red-800';
+            } else {
+                testDiv.classList.add('test-pending');
+                button.textContent = 'Test';
+                button.className = 'text-sm px-3 py-1 rounded bg-gray-200 hover:bg-gray-300';
+            }
+        }
+
+        // Auto-scroll to top on page load
+        window.addEventListener('load', () => {
+            window.scrollTo(0, 0);
+        });
+    </script>
+</body>
+</html>

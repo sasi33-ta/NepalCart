@@ -1,0 +1,205 @@
+To: shadbhavregmi123@gmail.com
+Subject: 🔍 NepalCart Seller Application Under Review
+Date: 2025-08-14 04:24:28
+Business: test
+Status: under_review
+
+Message:
+Dear test Team,
+
+Your seller application is currently under review by our team. We will notify you once the review is complete.
+
+Admin Note: asdada
+
+Thank you for your patience.
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 🎉 Congratulations! Your NepalCart Seller Application has been Approved
+Date: 2025-08-14 04:24:35
+Business: test
+Status: approved
+
+Message:
+Dear test Team,
+
+We are pleased to inform you that your seller application has been approved!
+
+Admin Message: dasdsa
+
+Your Seller Login Credentials:
+Email: shadbhavregmi123@gmail.com
+Password: Account already exists - check previous email for credentials
+
+Next steps:
+1. Access your seller dashboard at: http://localhost/NepalCart/Components/Seller/seller_login.php
+2. Complete your store setup
+3. Start adding your products
+
+Welcome to the NepalCart family!
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 📋 NepalCart Seller Application Update
+Date: 2025-08-14 05:24:38
+Business: test
+Status: rejected
+
+Message:
+Dear test Team,
+
+Thank you for your interest in becoming a NepalCart seller. After careful review, we are unable to approve your application at this time.
+
+Admin Message: sdaadasdas
+
+You may reapply after addressing the mentioned concerns. If you have any questions, please contact our support team.
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 🎉 Congratulations! Your NepalCart Seller Application has been Approved
+Date: 2025-08-14 05:32:38
+Business: test
+Status: approved
+
+Message:
+Dear test Team,
+
+We are pleased to inform you that your seller application has been approved!
+
+Admin Message: sdasd
+
+Your Seller Login Credentials:
+Email: shadbhavregmi123@gmail.com
+Password: Account already exists - check previous email for credentials
+
+Next steps:
+1. Access your seller dashboard at: http://localhost/NepalCart/Components/Seller/seller_login.php
+2. Complete your store setup
+3. Start adding your products
+
+Welcome to the NepalCart family!
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 📋 NepalCart Seller Application Update
+Date: 2025-08-14 05:32:53
+Business: test
+Status: rejected
+
+Message:
+Dear test Team,
+
+Thank you for your interest in becoming a NepalCart seller. After careful review, we are unable to approve your application at this time.
+
+Admin Message: sadasd
+
+You may reapply after addressing the mentioned concerns. If you have any questions, please contact our support team.
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 🎉 Congratulations! Your NepalCart Seller Application has been Approved
+Date: 2025-08-14 05:52:14
+Business: test
+Status: approved
+
+Message:
+Dear test Team,
+
+We are pleased to inform you that your seller application has been approved!
+
+Admin Message: bhblb
+
+Your Seller Login Credentials:
+Email: shadbhavregmi123@gmail.com
+Password: Account already exists - check previous email for credentials
+
+Next steps:
+1. Access your seller dashboard at: http://localhost/NepalCart/Components/Seller/seller_login.php
+2. Complete your store setup
+3. Start adding your products
+
+Welcome to the NepalCart family!
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 🎉 Congratulations! Your NepalCart Seller Application has been Approved
+Date: 2025-08-14 05:59:13
+Business: test
+Status: approved
+
+Message:
+Dear test Team,
+
+We are pleased to inform you that your seller application has been approved!
+
+Admin Message: cfda
+
+Your Seller Login Credentials:
+Email: shadbhavregmi123@gmail.com
+Password: Account already exists - check previous email for credentials
+
+Next steps:
+1. Access your seller dashboard at: http://localhost/NepalCart/Components/Seller/seller_login.php
+2. Complete your store setup
+3. Start adding your products
+
+Welcome to the NepalCart family!
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
+To: shadbhavregmi123@gmail.com
+Subject: 🎉 Congratulations! Your NepalCart Seller Application has been Approved
+Date: 2025-08-14 06:01:38
+Business: test
+Status: approved
+
+Message:
+Dear test Team,
+
+We are pleased to inform you that your seller application has been approved!
+
+Admin Message: mn,
+
+Your Seller Login Credentials:
+Email: shadbhavregmi123@gmail.com
+Password: Account already exists - check previous email for credentials
+
+Next steps:
+1. Access your seller dashboard at: http://localhost/NepalCart/Components/Seller/seller_login.php
+2. Complete your store setup
+3. Start adding your products
+
+Welcome to the NepalCart family!
+
+Best regards,
+NepalCart Admin Team
+
+==================================================
+
